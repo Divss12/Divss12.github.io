@@ -158,3 +158,38 @@ code { font-family: var(--font-mono); font-size: .9em; }
 .noscript-fallback { font-size: .9rem; color: var(--muted); }
 .interactive .head svg { max-width: 160px; margin: 0 auto; }
 .interactive .portrait svg { max-width: 160px; margin: 0 auto; }
+
+/* ---------- 7. EMBEDDING EXPLORER ---------- */
+.interactive .panel-title { margin: 0 0 8px; font-size: 1.25rem; }
+.interactive .primary { background: var(--accent); border-color: var(--accent); color: var(--bg); font-weight: 600; }
+.interactive button:disabled { opacity: .55; cursor: default; }
+.interactive .explain + h3 { margin-top: 18px; }
+.stale { opacity: .45; }
+.score { margin: 0; font-size: 2.6rem; font-weight: 700; line-height: 1.2; }
+.strip, #map, #scale { margin: 6px 0 14px; }
+.strip rect.lit { stroke: var(--text); stroke-width: 1.5; }
+.legend { display: flex; align-items: center; gap: 8px; margin: 10px 0; font-size: .85rem; color: var(--muted); }
+.legend .ramp { width: 120px; height: 10px; border-radius: 5px; background: linear-gradient(90deg, var(--accent-2), var(--line), var(--accent)); }
+.interactive svg text { fill: var(--text); font-size: 13px; }
+.interactive svg .small { fill: var(--muted); font-size: 12px; }
+.interactive svg .strong { font-weight: 700; }
+.interactive svg .topic { fill: var(--muted); font-weight: 600; }
+.interactive svg .topic, .interactive svg .halo { paint-order: stroke; stroke: var(--surface); stroke-width: 4px; }
+.interactive svg .track { fill: var(--line); }
+.interactive svg .tick { stroke: var(--muted); }
+.interactive svg .spoke { stroke: var(--line); }
+.interactive svg .you { fill: var(--text); stroke: var(--surface); stroke-width: 2; }
+.interactive svg .ref { fill: var(--surface); stroke: var(--muted); stroke-width: 1.5; }
+.interactive svg .hit { fill: transparent; }
+.interactive svg .point { outline: none; }
+.interactive svg .point:hover .ref, .interactive svg .point:focus-visible .ref, .interactive svg .point:focus-visible .you { stroke: var(--accent-2); stroke-width: 3; }
+.interactive summary { cursor: pointer; font-size: .92rem; }
+.number-table { max-height: 320px; overflow: auto; font-variant-numeric: tabular-nums; }
+.number-table th { position: sticky; top: 0; background: var(--surface); }
+.tokens { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 16px; }
+.token { display: inline-flex; flex-direction: column; align-items: center; padding: 4px 8px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg); font-family: var(--font-mono); font-size: .88rem; line-height: 1.35; }
+.token small { color: var(--muted); font-size: .72rem; }
+.chart-tip { position: fixed; z-index: 10; max-width: 260px; padding: 6px 10px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); box-shadow: 0 2px 10px rgb(0 0 0 / .18); font-size: .85rem; line-height: 1.4; pointer-events: none; }
+.chart-tip strong, .chart-tip span { display: block; }
+.chart-tip span { color: var(--muted); }
+[hidden] { display: none !important; }

@@ -8,6 +8,7 @@ Personal portfolio site. Plain HTML and one stylesheet, no build step.
 - `full.html`: the full home page (projects, write-ups, education, skills, interests, contact)
 - `writing/<name>/index.html`: one folder per write-up
 - `writing/_template.html`: copy this to start a new write-up
+- `embeddings/`: sentence embedding explorer. Runs a small model in the browser; the library loads from jsDelivr and the model from Hugging Face
 - `assets/css/site.css`: the only stylesheet. The **design knobs** block at the top sets every colour, font, corner and width on the site
 - Older playable projects (`mazegenerator/`, `gameoflife/`, `fantasychess/`, `tictactoe/`, `spaceshooter/`) and old blog posts (`BlogAIDND/`, `BlogMDP/`, `BlogInternship/`) are kept at their old addresses so existing links still work
 
@@ -18,6 +19,6 @@ Personal portfolio site. Plain HTML and one stylesheet, no build step.
 
 ## Restyling
 
-Everything visual is in `assets/css/site.css`. Start with the design knobs; the rest of the file is grouped by base, layout, home and posts.
+Everything visual is in `assets/css/site.css`. Start with the design knobs; the rest of the file is grouped by base, layout, home, posts and interactive pieces.
 
 The previous version of the site is on the `old-site` branch.
