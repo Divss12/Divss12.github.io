@@ -156,3 +156,4 @@ code { font-family: var(--font-mono); font-size: .9em; }
 .interactive mark { background: transparent; border-bottom: 2px solid #d97706; color: inherit; }
 .interactive .warn { color: #b45309; font-size: .85rem; }
 .noscript-fallback { font-size: .9rem; color: var(--muted); }
+.interactive .head svg { max-width: 160px; margin: 0 auto; }
