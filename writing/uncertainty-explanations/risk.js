@@ -14,7 +14,7 @@
   const spreadOut = root.querySelector('.spread-out');
 
   function words(lo, hi) {
-    const name = v => v < 5 ? 'low' : v < 10 ? 'low-to-moderate' : v < 20 ? 'moderate' : 'high';
+    const name = v => v < 5 ? 'low' : v < 15 ? 'low-to-moderate' : v < 25 ? 'moderate' : 'high';
     if (lo === hi) return `Alex has a <strong>${name(RISK)}</strong> risk.`;
     const a = name(lo), b = name(hi);
     return a === b ? `Alex's risk is <strong>${a}</strong>, though the model is not certain.`
@@ -41,7 +41,7 @@
     }
     const txt = lo === hi ? `${RISK} in 100 people like Alex` : `Between ${lo} and ${hi} in 100 people like Alex`;
     const alt = lo === hi ? `${RISK} of 100 filled` : `${lo} of 100 filled, ${hi - lo} more marked as maybe`;
-    return `<p style="margin:0 0 8px"><strong>${txt}</strong> will have the event in the next ten years.</p>
+    return `<p style="margin:0 0 8px"><strong>${txt}</strong> will have a heart problem in the next ten years.</p>
       <svg viewBox="0 0 220 220" style="max-width:260px" role="img" aria-label="${alt}">${cells}</svg>
       ${lo !== hi ? '<p class="explain">Dashed squares are the "maybe" group the model is unsure about.</p>' : ''}`;
   }
