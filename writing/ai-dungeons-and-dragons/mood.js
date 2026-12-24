@@ -11,8 +11,8 @@
   const MOODS = {
     joy:     { label: 'Joyful',  mouth: 'M38 66 Q50 80 62 66', brow: [0, 0] },
     calm:    { label: 'Neutral', mouth: 'M40 70 L60 70',        brow: [0, 0] },
-    worried: { label: 'Worried', mouth: 'M40 72 Q50 66 60 72',  brow: [-8, 8] },
-    angry:   { label: 'Angry',   mouth: 'M38 74 Q50 62 62 74',  brow: [12, -12] }
+    worried: { label: 'Worried', mouth: 'M40 72 Q50 66 60 72',  brow: [8, -8] },
+    angry:   { label: 'Angry',   mouth: 'M38 74 Q50 62 62 74',  brow: [-12, 12] }
   };
 
   // Score a line from -1 (negative) to +1 (positive).

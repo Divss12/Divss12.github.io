@@ -157,3 +157,4 @@ code { font-family: var(--font-mono); font-size: .9em; }
 .interactive .warn { color: #b45309; font-size: .85rem; }
 .noscript-fallback { font-size: .9rem; color: var(--muted); }
 .interactive .head svg { max-width: 160px; margin: 0 auto; }
+.interactive .portrait svg { max-width: 160px; margin: 0 auto; }
