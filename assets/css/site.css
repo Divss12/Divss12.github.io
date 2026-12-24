@@ -134,3 +134,25 @@ code { font-family: var(--font-mono); font-size: .9em; }
 .figure-placeholder { margin: 24px 0; padding: 28px 18px; border: var(--border-width) dashed var(--line); border-radius: var(--radius); text-align: center; color: var(--muted); font-size: .92rem; }
 .figure-placeholder strong { display: block; color: var(--text); margin-bottom: 4px; }
 .caption { font-size: .85rem; color: var(--muted); margin-top: -14px; }
+
+/* ---------- 6. INTERACTIVE PIECES ----------
+   Shared look for the explainers inside write-ups. Plain for now. */
+.interactive { margin: 28px 0; padding: 18px; border: var(--border-width) solid var(--line); border-radius: var(--radius); background: var(--surface); }
+.interactive h3 { margin: 0 0 4px; font-size: 1.05rem; }
+.interactive .label { display: inline-block; font-family: var(--font-mono); font-size: .72rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 1px 8px; margin-bottom: 10px; }
+.interactive .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 10px 0; }
+.interactive button, .interactive .btn { font: inherit; font-size: .9rem; padding: 6px 12px; border-radius: var(--radius); border: var(--border-width) solid var(--line); background: var(--bg); color: var(--text); cursor: pointer; }
+.interactive button[aria-pressed="true"], .interactive button[aria-selected="true"] { border-color: var(--accent); color: var(--accent); font-weight: 600; }
+.interactive button:focus-visible, .interactive input:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 2px; }
+.interactive input[type="text"] { font: inherit; flex: 1 1 220px; padding: 6px 10px; border-radius: var(--radius); border: var(--border-width) solid var(--line); background: var(--bg); color: var(--text); }
+.interactive input[type="range"] { flex: 1 1 200px; accent-color: var(--accent); }
+.interactive canvas, .interactive svg { display: block; width: 100%; height: auto; }
+.interactive .explain { color: var(--muted); font-size: .92rem; margin: 8px 0 0; min-height: 1.4em; }
+.interactive .bar { height: 10px; border-radius: 5px; background: var(--line); overflow: hidden; }
+.interactive .bar > span { display: block; height: 100%; background: var(--accent); }
+.interactive .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; align-items: start; }
+.interactive table { border-collapse: collapse; font-size: .88rem; width: 100%; }
+.interactive td, .interactive th { border-bottom: 1px solid var(--line); padding: 4px 6px; text-align: left; }
+.interactive mark { background: transparent; border-bottom: 2px solid #d97706; color: inherit; }
+.interactive .warn { color: #b45309; font-size: .85rem; }
+.noscript-fallback { font-size: .9rem; color: var(--muted); }

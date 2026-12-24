@@ -25,8 +25,39 @@
   <h2>What I did</h2>
   <p>I designed and ran a study with 10 volunteers, then built a pipeline that turns their brain recordings into one of three answers: left, right or rest.</p>
 
-  <div class="figure-placeholder"><strong>Interactive: "Follow one signal"</strong>Step through cleaning, filtering and features on a simulated EEG signal, then try to beat a simple classifier. Coming soon.</div>
+  <section class="interactive" id="signal-demo" hidden aria-labelledby="signal-title">
+    <span class="label">Simulated signal</span>
+    <h3 id="signal-title">Follow one signal</h3>
+    <div class="row" role="group" aria-label="What the person is doing">
+      <button type="button" class="cue" data-cue="left">Imagine left</button>
+      <button type="button" class="cue" data-cue="right">Imagine right</button>
+      <button type="button" class="cue" data-cue="rest">Rest</button>
+    </div>
+    <div class="row" role="group" aria-label="Pipeline step">
+      <button type="button" class="step" data-step="raw">1. Raw</button>
+      <button type="button" class="step" data-step="clean">2. Clean</button>
+      <button type="button" class="step" data-step="filter">3. Filter</button>
+      <button type="button" class="step" data-step="features">4. Features</button>
+      <button type="button" class="step" data-step="decide">5. Decide</button>
+    </div>
+    <div class="two-col" style="grid-template-columns: 3fr 1fr">
+      <canvas class="trace" aria-label="Simulated EEG from two electrodes, C3 and C4"></canvas>
+      <div class="head"></div>
+    </div>
+    <p class="explain step-explain" aria-live="polite"></p>
+    <div class="extra"></div>
+  </section>
   <p class="caption">Simulated signals that show the method. Not data from the study.</p>
+  <details>
+    <summary>Text version of the five steps</summary>
+    <ol>
+      <li><strong>Raw:</strong> the recording is dominated by blinks and slow drift.</li>
+      <li><strong>Clean:</strong> independent component analysis removes those, leaving the brain rhythm and noise.</li>
+      <li><strong>Filter:</strong> keep about 8 to 30 Hz. Imagining a left movement quietens the mu rhythm (about 8 to 13 Hz) on the right side of the head, and the other way round.</li>
+      <li><strong>Features:</strong> band power, plus spatial filters that compare the two sides, turn each block into a few numbers.</li>
+      <li><strong>Decide:</strong> a classifier uses those numbers to say left, right or rest. It isn't perfect, because EEG is noisy and differs between people.</li>
+    </ol>
+  </details>
 
   <h2>How it works</h2>
   <p><strong>The study.</strong> Each volunteer watched a white circle on screen (built in PsychoPy) move left or right, and imagined pushing it. I used no arrows or words, so the brain's language areas wouldn't add noise. Each 10-second cue was followed by 10 seconds of rest, with 30 left and 30 right cues in random order. Fitting the cap and applying the gel took over 15 minutes per person, and each session took about an hour. That gave about 200 minutes of recordings in total.</p>
@@ -68,5 +99,6 @@
 </article>
 
 <footer class="site-footer"><div class="wrap">© 2026 Divyansh Bhutra</div></footer>
+<script src="signal.js"></script>
 </body>
 </html>

@@ -16,8 +16,45 @@
   <p class="standfirst">My Master of AI thesis at Monash (2026 to 2027), in progress.</p>
   <div class="meta">Thesis · In progress · LLMs, dialogue systems, R</div>
 
-  <div class="figure-placeholder"><strong>Interactive: "Three ways to say 12%"</strong>One made-up risk shown as words, a percentage and a grid of 100 people, with an uncertainty slider. Coming soon.</div>
-  <p class="caption">An illustration of the thesis question, with a made-up patient and scripted answers. Not results.</p>
+  <section class="interactive" id="risk-demo" hidden aria-labelledby="risk-title">
+    <span class="label">Illustrative example</span>
+    <h3 id="risk-title">Three ways to say 12%</h3>
+    <p class="explain" style="margin-top:0">Alex, 54 (made up). A model says Alex has a 12% chance of a heart problem in the next ten years.</p>
+    <div class="row" role="tablist" aria-label="How the risk is stated">
+      <button type="button" role="tab" data-tab="words" aria-controls="risk-panel">Words</button>
+      <button type="button" role="tab" data-tab="percent" aria-controls="risk-panel">Percentage</button>
+      <button type="button" role="tab" data-tab="grid" aria-controls="risk-panel">Frequency</button>
+    </div>
+    <div class="risk-panel" id="risk-panel" role="tabpanel" aria-live="polite"></div>
+    <label for="spread">How unsure is the model? <span class="spread-out">none</span></label>
+    <div class="row"><input id="spread" type="range" min="0" max="6" step="1" value="0"></div>
+
+    <p style="margin:18px 0 4px"><strong>Which made the risk clearest to you?</strong></p>
+    <div class="row">
+      <button type="button" class="pick" aria-pressed="false">Words</button>
+      <button type="button" class="pick" aria-pressed="false">Percentage</button>
+      <button type="button" class="pick" aria-pressed="false">Frequency</button>
+    </div>
+    <p class="explain pick-note" aria-live="polite"></p>
+
+    <h3 style="margin-top:20px">Free LLM versus controller plus LLM</h3>
+    <div class="row">
+      <button type="button" class="mode" data-mode="free">Free LLM</button>
+      <button type="button" class="mode" data-mode="controlled">Controller plus LLM</button>
+    </div>
+    <div class="answer" aria-live="polite"></div>
+    <p class="explain answer-note"></p>
+    <table class="factors" hidden>
+      <thead><tr><th>Statement</th><th>Model factor</th><th>Effect</th></tr></thead>
+      <tbody>
+        <tr><td>Blood pressure (148/92)</td><td>Systolic and diastolic blood pressure</td><td>Raises risk most</td></tr>
+        <tr><td>Age (54)</td><td>Age</td><td>Raises risk</td></tr>
+        <tr><td>Not smoking</td><td>Smoking status</td><td>Lowers risk</td></tr>
+      </tbody>
+    </table>
+  </section>
+  <noscript><p class="noscript-fallback">Interactive version needs JavaScript. The same 12% risk can be said as "low-to-moderate", as "12%", or as "12 in 100 people like Alex", and each reads differently.</p></noscript>
+  <p class="caption">An illustration of the thesis question, with a made-up patient and scripted answers. Not results, and no live model runs.</p>
 
   <h2>Why I'm doing it</h2>
   <p>Models used in health care often give a risk score, such as "12% chance of a heart problem in the next ten years". Patients, and many clinicians, can't easily tell how far to trust that number. A bare percentage can mislead. And if you ask a large language model (LLM) to explain the prediction freely, it may confidently say things the model never said.</p>
@@ -57,5 +94,6 @@
 </article>
 
 <footer class="site-footer"><div class="wrap">© 2026 Divyansh Bhutra</div></footer>
+<script src="risk.js"></script>
 </body>
 </html>

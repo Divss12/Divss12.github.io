@@ -25,8 +25,31 @@
   <h2>What it does</h2>
   <p>You play a Dungeons and Dragons adventure by typing what your character does. An AI game master describes what happens and voices the characters you meet. As the story moves, the game shows illustrated portraits of those characters and backgrounds of where you are. The portraits change expression to match the mood of what's being said.</p>
 
-  <div class="figure-placeholder"><strong>Interactive: "Change their mood"</strong>Type a line, and a sentiment model in your browser picks the character's matching expression. Coming soon.</div>
-  <p class="caption">A re-creation of how the game chose expressions. The original ran a local sentiment model alongside Llama 2.</p>
+  <section class="interactive" id="mood-demo" hidden aria-labelledby="mood-title">
+    <span class="label">Illustrative example</span>
+    <h3 id="mood-title">Change their mood</h3>
+    <div class="two-col">
+      <div>
+        <div class="portrait" aria-live="polite"></div>
+        <div class="bar" aria-hidden="true"><span style="width:50%"></span></div>
+        <p class="explain" aria-live="polite"></p>
+      </div>
+      <div>
+        <label for="mood-line">What does the character hear?</label>
+        <div class="row"><input id="mood-line" type="text" placeholder="Type a line of dialogue"></div>
+        <div class="row">
+          <button class="example" type="button">You saved my village!</button>
+          <button class="example" type="button">Get out of my tavern.</button>
+          <button class="example" type="button">The road north is long.</button>
+        </div>
+      </div>
+    </div>
+    <div class="row"><button class="seed-toggle" type="button" aria-pressed="true">Same seed: on</button></div>
+    <div class="strip row"></div>
+    <p class="explain seed-note"></p>
+  </section>
+  <noscript><p class="noscript-fallback">Interactive version needs JavaScript. In short: each line of dialogue gets a sentiment score, and the game shows the portrait whose expression matches. Keeping the seed fixed keeps the face the same.</p></noscript>
+  <p class="caption">A re-creation of how the game chose expressions. The original ran a local sentiment model alongside Llama 2 and drew portraits with Stable Diffusion. This version uses a simple word list and a drawn stand-in face.</p>
 
   <h2>How it works</h2>
   <ul>
@@ -61,5 +84,6 @@
 </article>
 
 <footer class="site-footer"><div class="wrap">© 2026 Divyansh Bhutra</div></footer>
+<script src="mood.js"></script>
 </body>
 </html>
