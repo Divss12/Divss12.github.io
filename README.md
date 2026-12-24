@@ -4,7 +4,8 @@ Personal portfolio site. Plain HTML and one stylesheet, no build step.
 
 ## Where things are
 
-- `index.html`: home page (projects, write-ups, education, skills, interests, contact)
+- `index.html`: placeholder "under construction" page for now
+- `full.html`: the full home page (projects, write-ups, education, skills, interests, contact)
 - `writing/<name>/index.html`: one folder per write-up
 - `writing/_template.html`: copy this to start a new write-up
 - `assets/css/site.css`: the only stylesheet. The **design knobs** block at the top sets every colour, font, corner and width on the site
