@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How sure is the model? · Divyansh Bhutra</title>
+<meta name="description" content="Master of AI thesis at Monash: a conversational agent that explains ML predictions and their uncertainty to people who aren't experts.">
+<link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body>
+<header class="site-header"><div class="wrap"><a class="brand" href="../../">Divyansh Bhutra</a><nav class="nav"><a href="../../#projects">Projects</a><a href="../../#writing">Write-ups</a><a href="../../#contact">Contact</a></nav></div></header>
+
+<article class="post">
+  <a class="back" href="../../#writing">← All write-ups</a>
+  <h1>How sure is the model? Explaining AI predictions to people who aren't experts</h1>
+  <p class="standfirst">My Master of AI thesis at Monash (2026 to 2027), in progress.</p>
+  <div class="meta">Thesis · In progress · LLMs, dialogue systems, R</div>
+
+  <div class="figure-placeholder"><strong>Interactive: "Three ways to say 12%"</strong>One made-up risk shown as words, a percentage and a grid of 100 people, with an uncertainty slider. Coming soon.</div>
+  <p class="caption">An illustration of the thesis question, with a made-up patient and scripted answers. Not results.</p>
+
+  <h2>Why I'm doing it</h2>
+  <p>Models used in health care often give a risk score, such as "12% chance of a heart problem in the next ten years". Patients, and many clinicians, can't easily tell how far to trust that number. A bare percentage can mislead. And if you ask a large language model (LLM) to explain the prediction freely, it may confidently say things the model never said.</p>
+  <p>My thesis asks how a conversational agent can explain a prediction, and how sure the model is about it, in a way people understand and that stays true to the model.</p>
+
+  <h2>What it will do</h2>
+  <p>A person asks questions in plain language: "Is this bad?", "How sure are you?", "What would lower it?" The agent answers using only what the underlying model actually says, and states the uncertainty in a form the person can follow.</p>
+
+  <h2>How it's designed</h2>
+  <p>This is the planned design, not a finished system.</p>
+  <ul>
+    <li><strong>A fixed controller decides what to say.</strong> Rules, not the LLM, choose the content of each answer from the model's output.</li>
+    <li><strong>The LLM has two narrow jobs:</strong> working out what the person is asking, and turning the controller's content into natural sentences. It never decides the facts, which keeps the explanation faithful to the model.</li>
+    <li><strong>The research question is how to state uncertainty.</strong> The study compares words ("likely"), percentages ("12%") and frequencies ("12 in 100 people like you").</li>
+  </ul>
+
+  <div class="figure-placeholder"><strong>Diagram</strong>Question → LLM works out the intent → controller picks the content from the model → LLM writes it as sentences → answer.</div>
+
+  <h2>My part</h2>
+  <p>I'm the sole researcher and developer, supervised by two Monash academics, one in language generation and dialogue and one in Bayesian uncertainty. So far I've:</p>
+  <ul>
+    <li>built the literature review and checked its citations</li>
+    <li>mapped the kinds of uncertainty the field talks about, including the debated split between randomness in the data and gaps in the model's knowledge</li>
+    <li>written a first experiment plan</li>
+    <li>completed the ethics and data-access steps for working with clinical data</li>
+    <li>written example scripts on made-up data: a risk model in R, and a simple pipeline that turns a prediction and its uncertainty into an LLM-written explanation</li>
+  </ul>
+
+  <h2>What I've learned so far</h2>
+  <p>[To add: the hardest part so far, in your own words.]</p>
+
+  <h2>What's next</h2>
+  <p>Build the working agent, run a study with real users comparing the ways of stating uncertainty, and write the thesis. I plan to share the code that runs the LLM once it's ready. The clinical data stays private.</p>
+
+  <h2>Links</h2>
+  <p>None public yet.</p>
+</article>
+
+<footer class="site-footer"><div class="wrap">© 2026 Divyansh Bhutra</div></footer>
+</body>
+</html>

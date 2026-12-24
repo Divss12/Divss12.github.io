@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reading imagined movement from the brain · Divyansh Bhutra</title>
+<meta name="description" content="A 10-person, 32-electrode EEG study on motor imagery, and a pipeline that classifies left, right or rest. NTU final-year project.">
+<link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body>
+<header class="site-header"><div class="wrap"><a class="brand" href="../../">Divyansh Bhutra</a><nav class="nav"><a href="../../#projects">Projects</a><a href="../../#writing">Write-ups</a><a href="../../#contact">Contact</a></nav></div></header>
+
+<article class="post">
+  <a class="back" href="../../#writing">← All write-ups</a>
+  <h1>Reading imagined movement from the brain: a 10-person EEG study</h1>
+  <p class="standfirst">My final-year project at NTU (2023 to 2024): could a lab-grade EEG cap tell when someone imagines moving left, right, or not at all?</p>
+  <div class="meta">Final-year project · Aug 2023 – Apr 2024 · Python, MNE, PyTorch, scikit-learn, PsychoPy</div>
+
+  <div class="figure-placeholder"><strong>Picture</strong>The 32-electrode cap, or the white-circle stimulus screen.</div>
+
+  <h2>Why I did it</h2>
+  <p>Most research on brain-controlled games uses cheap consumer headsets with only a few electrodes, plugged into games that weren't designed for brain input. I wanted to start from the other end. What could a medical-grade, 32-electrode EEG do for "motor imagery", where a person imagines a movement without making it? And which kind of classifier would make the best trade-off between accuracy and the computing it needs?</p>
+  <p>The project ran at NTU's Centre for Brain Computer Research. Another student built a game designed for brain control as their own project, so my output had somewhere to go.</p>
+
+  <h2>What I did</h2>
+  <p>I designed and ran a study with 10 volunteers, then built a pipeline that turns their brain recordings into one of three answers: left, right or rest.</p>
+
+  <div class="figure-placeholder"><strong>Interactive: "Follow one signal"</strong>Step through cleaning, filtering and features on a simulated EEG signal, then try to beat a simple classifier. Coming soon.</div>
+  <p class="caption">Simulated signals that show the method. Not data from the study.</p>
+
+  <h2>How it works</h2>
+  <p><strong>The study.</strong> Each volunteer watched a white circle on screen (built in PsychoPy) move left or right, and imagined pushing it. I used no arrows or words, so the brain's language areas wouldn't add noise. Each 10-second cue was followed by 10 seconds of rest, with 30 left and 30 right cues in random order. Fitting the cap and applying the gel took over 15 minutes per person, and each session took about an hour. That gave about 200 minutes of recordings in total.</p>
+  <p><strong>The pipeline,</strong> in Python with MNE:</p>
+  <ol>
+    <li><strong>Trim and label</strong> each block, cutting the moments where the person is switching.</li>
+    <li><strong>Remove blinks and muscle twitches</strong> with independent component analysis, which unmixes the 32 recordings into separate sources so the noisy ones can be dropped.</li>
+    <li><strong>Keep the useful frequencies</strong> with a band-pass filter. When you imagine moving your left hand, rhythms in the mu and beta bands quieten over the right side of the brain's motor area, and the other way round for the right hand.</li>
+    <li><strong>Turn each block into features:</strong> band power with Welch's method, and spatial filters with common spatial patterns (CSP), which find the electrode mixes that best separate left from right.</li>
+    <li><strong>Classify,</strong> comparing three model types: linear discriminant analysis, support vector machines and a deep neural network (Deep4Net).</li>
+  </ol>
+
+  <div class="figure-placeholder"><strong>Diagram</strong>Recording → clean → filter → features → classifier → game.</div>
+
+  <p>Finally, I fed recordings held back from training into the other student's game, where you move a pencil left and right to collect numbers, and checked it could be played with the predictions.</p>
+
+  <h2>What I found</h2>
+  <ul>
+    <li>CSP did most of the work in telling left from right. Band power did most of the work in telling rest from imagined movement.</li>
+    <li>The deep neural network was only slightly more accurate than the support vector machine, and far more expensive to train and run. I picked the support vector machine, because a home headset can't count on a powerful computer.</li>
+    <li>EEG is noisy and differs a lot from person to person. Some volunteers' recordings were much easier to classify than others.</li>
+  </ul>
+
+  <h2>My part</h2>
+  <p>The study design, recruiting and running all 10 sessions, the stimulus, the processing pipeline, the classifier comparison, and connecting the output to the game. The game itself was the other student's work.</p>
+
+  <h2>What I learned</h2>
+  <ul>
+    <li>Running a human study is mostly logistics: scheduling, briefing people, and an hour of careful setup per person.</li>
+    <li>More model isn't always better. With a small, noisy dataset, a simpler model gave almost the same result at a fraction of the cost.</li>
+    <li>A real system would need a short calibration for each new user.</li>
+  </ul>
+
+  <h2>What's next</h2>
+  <p>If I picked this up again, I'd run the classifier live during play instead of on recorded data, test how much the 32 electrodes add by repeating it with fewer, time the models on low-power hardware, add per-user calibration, and try combining EEG with eye tracking.</p>
+
+  <h2>Links</h2>
+  <p>The project report and slides aren't public, and the code was lost. This page and the interactive explainer are the public record.</p>
+</article>
+
+<footer class="site-footer"><div class="wrap">© 2026 Divyansh Bhutra</div></footer>
+</body>
+</html>

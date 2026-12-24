@@ -3,268 +3,188 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Portfolio</title>
-<style>
-/* =========================================================
-   DESIGN KNOBS: change these to restyle the whole site.
-   Every colour, font, corner and spacing below reads from here.
-   ========================================================= */
-:root {
-  /* Colours (light mode) */
-  --bg: #f6f3ee;            /* page background */
-  --surface: #ffffff;       /* cards */
-  --text: #1b1a19;          /* main text */
-  --muted: #6b6560;         /* secondary text */
-  --line: #e4ded6;          /* borders */
-  --accent: #e4572e;        /* your signature colour */
-  --accent-2: #2e86ab;      /* second colour for tags */
-  --accent-text: #ffffff;   /* text on accent */
-
-  /* Type: system fonts, swap for any font you like */
-  --font-display: "Iowan Old Style", "Palatino Linotype", Georgia, serif;
-  --font-body: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  --title-size: clamp(2.4rem, 7vw, 4.5rem);
-
-  /* Shape and spacing */
-  --radius: 14px;           /* 0 = sharp brutalist, 24px = soft */
-  --border-width: 1px;      /* try 2px or 3px for a bold look */
-  --shadow: 0 1px 2px rgba(0,0,0,.04), 0 6px 20px rgba(0,0,0,.05);
-  --max-width: 1040px;
-  --gap: 20px;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #141312; --surface: #1d1c1a; --text: #f1ede7; --muted: #a39d96;
-    --line: #2f2c29; --accent: #ff7a50; --accent-2: #5fb3d9; --accent-text: #141312;
-    --shadow: 0 1px 2px rgba(0,0,0,.3);
-  }
-}
-:root[data-theme="dark"] {
-  --bg: #141312; --surface: #1d1c1a; --text: #f1ede7; --muted: #a39d96;
-  --line: #2f2c29; --accent: #ff7a50; --accent-2: #5fb3d9; --accent-text: #141312;
-  --shadow: 0 1px 2px rgba(0,0,0,.3);
-}
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font-body); line-height: 1.6; overflow-x: hidden; }
-a { color: var(--accent); }
-</style>
+<title>Divyansh Bhutra</title>
+<meta name="description" content="Divyansh Bhutra: AI engineer and Master of AI student at Monash University. Projects and write-ups.">
+<link rel="stylesheet" href="assets/css/site.css">
 </head>
 <body>
 
-<!-- ================= HERO / NAV ================= -->
-<header>
-  <nav style="max-width:var(--max-width);margin:0 auto;padding:18px 16px;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;justify-content:space-between;">
-    <a href="#top" style="font-family:var(--font-display);font-weight:700;font-size:1.2rem;color:var(--text);text-decoration:none;">YN<span style="color:var(--accent);">.</span></a>
-    <div style="display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.9rem;">
-      <a href="#projects" style="color:var(--muted);text-decoration:none;">Projects</a>
-      <a href="#writeups" style="color:var(--muted);text-decoration:none;">Write-ups</a>
-      <a href="#education" style="color:var(--muted);text-decoration:none;">Education</a>
-      <a href="#skills" style="color:var(--muted);text-decoration:none;">Skills</a>
-      <a href="#interests" style="color:var(--muted);text-decoration:none;">Interests</a>
-      <a href="#contact" style="color:var(--muted);text-decoration:none;">Contact</a>
-    </div>
-  </nav>
-  <div id="top" style="max-width:var(--max-width);margin:0 auto;padding:56px 16px 48px;">
-    <p style="margin:0 0 12px;font-family:var(--font-mono);font-size:.85rem;color:var(--accent);letter-spacing:.08em;text-transform:uppercase;">AI engineer · Melbourne</p>
-    <h1 style="margin:0;font-family:var(--font-display);font-size:var(--title-size);line-height:1.05;letter-spacing:-.02em;">Your Name</h1>
-    <p style="margin:18px 0 0;max-width:620px;font-size:1.15rem;color:var(--muted);">I build AI systems that people can understand and trust, from explaining model uncertainty to running language models on everyday laptops. <em>[Edit this one-line pitch.]</em></p>
-    <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:28px;">
-      <a href="#projects" style="background:var(--accent);color:var(--accent-text);padding:10px 18px;border-radius:var(--radius);text-decoration:none;font-weight:600;">See my work</a>
-      <a href="#contact" style="border:var(--border-width) solid var(--line);color:var(--text);padding:10px 18px;border-radius:var(--radius);text-decoration:none;font-weight:600;">Get in touch</a>
-    </div>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="./">Divyansh Bhutra</a>
+    <nav class="nav">
+      <a href="#projects">Projects</a>
+      <a href="#writing">Write-ups</a>
+      <a href="#education">Education</a>
+      <a href="#skills">Skills</a>
+      <a href="#interests">Interests</a>
+      <a href="#contact">Contact</a>
+    </nav>
   </div>
 </header>
 
-<style>
-.section { max-width: var(--max-width); margin: 0 auto; padding: 48px 16px; border-top: var(--border-width) solid var(--line); }
-.section-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 24px; }
-.section-head h2 { margin: 0; font-family: var(--font-display); font-size: clamp(1.6rem, 4vw, 2.2rem); }
-.section-head .num { font-family: var(--font-mono); color: var(--accent); font-size: .85rem; margin-right: 10px; }
-.section-head p { margin: 0; color: var(--muted); font-size: .95rem; }
-.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: var(--gap); }
-.card { background: var(--surface); border: var(--border-width) solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 20px; display: flex; flex-direction: column; gap: 10px; }
-.card h3 { margin: 0; font-size: 1.15rem; }
-.card p { margin: 0; color: var(--muted); font-size: .95rem; }
-.thumb { aspect-ratio: 16 / 9; border-radius: calc(var(--radius) - 6px); background: repeating-linear-gradient(45deg, var(--line) 0 10px, transparent 10px 20px); display: flex; align-items: center; justify-content: center; color: var(--muted); font-family: var(--font-mono); font-size: .8rem; }
-.tags { display: flex; flex-wrap: wrap; gap: 6px; }
-.tag { font-family: var(--font-mono); font-size: .75rem; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--accent-2); color: var(--accent-2); }
-.card .links { display: flex; gap: 14px; font-size: .9rem; margin-top: auto; }
-.placeholder { border-style: dashed; box-shadow: none; background: transparent; }
-</style>
+<main class="wrap">
 
-<!-- ================= PROJECTS =================
-     To add a project: copy one <article class="card"> block and paste it inside the grid.
-     Swap the .thumb div for <img src="your-image.png" alt="..."> when you have a picture. -->
-<section id="projects" class="section">
-  <div class="section-head">
-    <h2><span class="num">01</span>Projects</h2>
-    <p>Things I've built.</p>
-  </div>
-  <div class="grid">
-    <article class="card">
-      <div class="thumb">image or demo gif</div>
-      <h3>Project title</h3>
-      <p>One or two sentences: the problem, what you built, and the result.</p>
-      <div class="tags"><span class="tag">Python</span><span class="tag">PyTorch</span></div>
-      <div class="links"><a href="#">Code</a><a href="#">Demo</a><a href="#">Write-up</a></div>
-    </article>
-    <article class="card">
-      <div class="thumb">image or demo gif</div>
-      <h3>Project title</h3>
-      <p>One or two sentences: the problem, what you built, and the result.</p>
-      <div class="tags"><span class="tag">Tag</span><span class="tag">Tag</span></div>
-      <div class="links"><a href="#">Code</a><a href="#">Demo</a></div>
-    </article>
-    <article class="card">
-      <div class="thumb">image or demo gif</div>
-      <h3>Project title</h3>
-      <p>One or two sentences: the problem, what you built, and the result.</p>
-      <div class="tags"><span class="tag">Tag</span></div>
-      <div class="links"><a href="#">Code</a></div>
-    </article>
-    <article class="card placeholder">
-      <h3>+ Next project</h3>
-      <p>Copy any card above and paste it here to add another.</p>
-    </article>
-  </div>
-</section>
-
-<style>
-.list { display: flex; flex-direction: column; gap: 12px; }
-.row { display: grid; grid-template-columns: 110px 1fr; gap: 16px; padding: 18px 20px; background: var(--surface); border: var(--border-width) solid var(--line); border-radius: var(--radius); text-decoration: none; color: var(--text); }
-.row time { font-family: var(--font-mono); font-size: .8rem; color: var(--muted); padding-top: 3px; }
-.row h3 { margin: 0 0 4px; font-size: 1.1rem; }
-.row p { margin: 0; color: var(--muted); font-size: .95rem; }
-@media (max-width: 520px) { .row { grid-template-columns: 1fr; gap: 4px; } }
-</style>
-
-<!-- ================= WRITE-UPS =================
-     To add a write-up: copy one <a class="row"> block. Point href at the post's page or a Notion/Medium link. -->
-<section id="writeups" class="section">
-  <div class="section-head">
-    <h2><span class="num">02</span>Write-ups</h2>
-    <p>Explaining things I've learned.</p>
-  </div>
-  <div class="list">
-    <a class="row" href="#">
-      <time>2027 · Jan</time>
-      <div><h3>Write-up title</h3><p>A one-line summary of what this explains and who it's for.</p></div>
-    </a>
-    <a class="row" href="#">
-      <time>2027 · Feb</time>
-      <div><h3>Write-up title</h3><p>A one-line summary of what this explains and who it's for.</p></div>
-    </a>
-    <a class="row" href="#">
-      <time>Date</time>
-      <div><h3>Write-up title</h3><p>A one-line summary of what this explains and who it's for.</p></div>
-    </a>
-  </div>
-</section>
-
-<style>
-.timeline { display: flex; flex-direction: column; gap: 0; border-left: 2px solid var(--accent); margin-left: 6px; }
-.edu { position: relative; padding: 0 0 28px 24px; }
-.edu::before { content: ""; position: absolute; left: -7px; top: 6px; width: 12px; height: 12px; border-radius: 50%; background: var(--bg); border: 2px solid var(--accent); }
-.edu h3 { margin: 0; font-size: 1.15rem; }
-.edu .meta { font-family: var(--font-mono); font-size: .8rem; color: var(--muted); margin: 2px 0 6px; }
-.edu p { margin: 0; color: var(--muted); font-size: .95rem; }
-</style>
-
-<!-- ================= EDUCATION ================= -->
-<section id="education" class="section">
-  <div class="section-head">
-    <h2><span class="num">03</span>Education</h2>
-  </div>
-  <div class="timeline">
-    <div class="edu">
-      <h3>Master of Artificial Intelligence</h3>
-      <div class="meta">Monash University · Jul 2025 – present</div>
-      <p>Thesis: a conversational agent that explains ML predictions and their uncertainty to non-experts. [Add key units or results.]</p>
+  <section class="hero">
+    <p class="kicker">AI engineer · Melbourne</p>
+    <h1>Divyansh Bhutra</h1>
+    <p>I'm a Master of AI student at Monash University with a Computer Engineering degree from NTU. I build AI systems people can understand and run themselves: explaining how sure a model is, reading signals from the brain, and running models on everyday hardware.</p>
+    <div class="buttons">
+      <a class="button" href="#projects">See my projects</a>
+      <a class="button ghost" href="#contact">Get in touch</a>
     </div>
-    <div class="edu">
-      <h3>Bachelor of Engineering, Computer Engineering</h3>
-      <div class="meta">Nanyang Technological University · [years]</div>
-      <p>[Add focus areas, final-year project or honours.]</p>
+  </section>
+
+  <!-- ================= PROJECTS =================
+       Featured: one card per write-up. To add one, copy an <article class="card">.
+       More projects: one <li> per project. Copy a line to add one. -->
+  <section id="projects" class="section">
+    <h2>Projects</h2>
+    <p class="lede">The three I'd most like to talk about, each with a full write-up.</p>
+
+    <div class="grid">
+      <article class="card">
+        <div class="meta">Master's thesis · Monash · 2026 – 2027</div>
+        <h3><a href="writing/uncertainty-explanations/">How sure is the model? Explaining AI predictions to non-experts</a></h3>
+        <p>A conversational agent that explains a model's prediction, and how sure it is, in a way people understand and that stays true to the model. In progress.</p>
+        <div class="tags"><span class="tag">LLMs</span><span class="tag">Dialogue systems</span><span class="tag">R</span></div>
+        <a class="more" href="writing/uncertainty-explanations/">Read the write-up →</a>
+      </article>
+      <article class="card">
+        <div class="meta">Final-year project · NTU · 2023 – 2024</div>
+        <h3><a href="writing/eeg-motor-imagery/">Reading imagined movement from the brain: a 10-person EEG study</a></h3>
+        <p>Designed and ran a 32-electrode EEG study, then built a pipeline that tells left, right or rest, and compared three kinds of classifier.</p>
+        <div class="tags"><span class="tag">MNE</span><span class="tag">CSP</span><span class="tag">SVM</span><span class="tag">PyTorch</span></div>
+        <a class="more" href="writing/eeg-motor-imagery/">Read the write-up →</a>
+      </article>
+      <article class="card">
+        <div class="meta">Hackathon · 1st place · Feb 2024</div>
+        <h3><a href="writing/ai-dungeons-and-dragons/">AI Dungeons and Dragons: a game master that runs on your own computer</a></h3>
+        <p>A full D&amp;D session with an AI storyteller and generated character art, built in 3 days on open-source models running locally.</p>
+        <div class="tags"><span class="tag">Llama 2</span><span class="tag">LangChain</span><span class="tag">Stable Diffusion</span></div>
+        <a class="more" href="writing/ai-dungeons-and-dragons/">Read the write-up →</a>
+      </article>
     </div>
-  </div>
-</section>
 
-<style>
-.skill-groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--gap); }
-.skill-groups h3 { margin: 0 0 10px; font-size: .85rem; font-family: var(--font-mono); text-transform: uppercase; letter-spacing: .08em; color: var(--accent); }
-.chips { display: flex; flex-wrap: wrap; gap: 8px; }
-.chip { padding: 6px 12px; border-radius: var(--radius); background: var(--surface); border: var(--border-width) solid var(--line); font-size: .9rem; }
-</style>
-
-<!-- ================= SKILLS =================
-     Add a skill: copy a <span class="chip">. Add a group: copy a whole <div> block. -->
-<section id="skills" class="section">
-  <div class="section-head">
-    <h2><span class="num">04</span>Skills</h2>
-  </div>
-  <div class="skill-groups">
-    <div><h3>Languages</h3><div class="chips"><span class="chip">Python</span><span class="chip">[Add]</span><span class="chip">[Add]</span></div></div>
-    <div><h3>ML &amp; AI</h3><div class="chips"><span class="chip">Machine learning</span><span class="chip">LLMs</span><span class="chip">Uncertainty explanation</span><span class="chip">EEG signal processing</span></div></div>
-    <div><h3>Tools</h3><div class="chips"><span class="chip">[Add]</span><span class="chip">[Add]</span><span class="chip">[Add]</span></div></div>
-    <div><h3>Other</h3><div class="chips"><span class="chip">Project coordination</span><span class="chip">[Add]</span></div></div>
-  </div>
-</section>
-
-<style>
-.interests { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: var(--gap); }
-.interest { padding: 18px; border-radius: var(--radius); background: var(--surface); border: var(--border-width) solid var(--line); }
-.interest .icon { font-size: 1.4rem; color: var(--accent); font-family: var(--font-mono); }
-.interest h3 { margin: 6px 0 4px; font-size: 1.05rem; }
-.interest p { margin: 0; color: var(--muted); font-size: .9rem; }
-</style>
-
-<!-- ================= INTERESTS ================= -->
-<section id="interests" class="section">
-  <div class="section-head">
-    <h2><span class="num">05</span>Interests</h2>
-  </div>
-  <div class="interests">
-    <div class="interest"><div class="icon">◎</div><h3>Assistive tech</h3><p>Project coordinator with the Monash Assistive Tech Team.</p></div>
-    <div class="interest"><div class="icon">∿</div><h3>Brain-computer interfaces</h3><p>Measuring focus with EEG.</p></div>
-    <div class="interest"><div class="icon">▣</div><h3>Local LLMs</h3><p>Running models on everyday laptops.</p></div>
-    <div class="interest"><div class="icon">♠</div><h3>Game AI</h3><p>Poker bots and competitions.</p></div>
-  </div>
-</section>
-
-<style>
-.contact { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--gap); align-items: start; }
-.cta { background: var(--accent); color: var(--accent-text); border-radius: var(--radius); padding: 28px; }
-.cta h3 { margin: 0 0 8px; font-family: var(--font-display); font-size: 1.6rem; }
-.cta p { margin: 0 0 18px; opacity: .9; }
-.cta a { display: inline-block; background: var(--accent-text); color: var(--accent); padding: 10px 18px; border-radius: var(--radius); text-decoration: none; font-weight: 600; }
-.links-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
-.links-list a { display: flex; justify-content: space-between; padding: 14px 18px; background: var(--surface); border: var(--border-width) solid var(--line); border-radius: var(--radius); color: var(--text); text-decoration: none; }
-.links-list span { color: var(--muted); font-family: var(--font-mono); font-size: .85rem; }
-footer { max-width: var(--max-width); margin: 0 auto; padding: 32px 16px 48px; color: var(--muted); font-size: .85rem; border-top: var(--border-width) solid var(--line); }
-</style>
-
-<!-- ================= RESUME & CONTACT ================= -->
-<section id="contact" class="section">
-  <div class="section-head">
-    <h2><span class="num">06</span>Resume &amp; contact</h2>
-  </div>
-  <div class="contact">
-    <div class="cta">
-      <h3>Let's talk.</h3>
-      <p>Open to AI and ML engineering roles from mid-2027. [Edit this line.]</p>
-      <a href="#">Download resume (PDF)</a>
+    <div class="list-group">
+      <h3>Work</h3>
+      <ul class="plain-list">
+        <li><span class="title">Telehealth call analysis and flagging tool</span><span class="when">Feb – Jul 2025</span><span class="note">AI Projects Intern, M-Swasth.</span></li>
+        <li><span class="title">Training chatbot for nurses and agents</span><span class="when">Feb – Jul 2025</span><span class="note">AI Projects Intern, M-Swasth.</span></li>
+        <li><span class="title">Telehealth management platform and dashboards</span><span class="when">Feb – Jul 2025</span><span class="note">AI Projects Intern, M-Swasth.</span></li>
+        <li><span class="title">Social media profile analysis tool</span><span class="when">Aug 2024 – Feb 2025</span><span class="note">Product Manager Intern, GreyOrange Media. Web scraping and data wrangling.</span></li>
+        <li><span class="title">Local Stable Diffusion setup for NTU's art school</span><span class="when">Feb – Jul 2024</span><span class="note">Teaching Assistant, NTU. Set up ComfyUI and mentored 20 students.</span></li>
+        <li><span class="title">HR task automation with REST APIs</span><span class="when">Jan – May 2023</span><span class="note">Cybersecurity Consultant Intern, EY. Java.</span></li>
+      </ul>
     </div>
-    <ul class="links-list">
-      <li><a href="mailto:you@example.com">Email <span>you@example.com</span></a></li>
-      <li><a href="#">GitHub <span>github.com/yourname</span></a></li>
-      <li><a href="#">LinkedIn <span>linkedin.com/in/yourname</span></a></li>
+
+    <div class="list-group">
+      <h3>Personal projects and hackathons</h3>
+      <ul class="plain-list">
+        <li><span class="title">Local LLMs on average devices</span><span class="when">2026</span><span class="note">Running language models well on mid-range laptops.</span></li>
+        <li><span class="title">Local LLM daily coach</span><span class="when">2026</span><span class="note">An open-source agent running locally as a task and habit coach.</span></li>
+        <li><span class="title">Poker bot</span><span class="when">2026</span><span class="note">Monash coding hackathon.</span></li>
+        <li><span class="title"><a href="https://divss12.itch.io/deep-space-dash">Deep Space Dash</a></span><span class="when">Feb – Mar 2023</span><span class="note">A procedural space game with its own engine and music, in JavaScript.</span></li>
+        <li><span class="title">Predicting soccer results from tweet sentiment</span><span class="when">Feb – Mar 2023</span><span class="note">PyTorch, NLP, Streamlit.</span></li>
+        <li><span class="title"><a href="mazegenerator/">Maze generator and solver</a></span><span class="when">Playable</span><span class="note">p5.js.</span></li>
+        <li><span class="title"><a href="gameoflife/">Conway's Game of Life</a></span><span class="when">Playable</span><span class="note">p5.js.</span></li>
+        <li><span class="title"><a href="fantasychess/">Chess-inspired game</a></span><span class="when">Unfinished</span><span class="note">[Add a one-line description.]</span></li>
+        <li><span class="title"><a href="tictactoe/">Tic-tac-toe-inspired game</a></span><span class="when">Unfinished</span><span class="note">[Add a one-line description.]</span></li>
+        <li><span class="title">Hindi–Urdu transliteration and learning tool</span><span class="when">Unfinished</span><span class="note">[Add a one-line description.]</span></li>
+        <li><span class="title">Fantasy place-name generator</span><span class="when">[Year]</span><span class="note">N-gram model.</span></li>
+        <li><span class="title">SGSecure weather hazard warning app</span><span class="when">[Year]</span><span class="note">[Add a one-line description.]</span></li>
+      </ul>
+    </div>
+
+    <div class="list-group">
+      <h3>Coursework</h3>
+      <ul class="plain-list">
+        <li><span class="title">Photo-to-sketch image classification under domain shift</span><span class="when">2026</span><span class="note">Kaggle competition, Monash FIT5215.</span></li>
+        <li><span class="title">Railway pathfinding with A* (Flatland)</span><span class="when">2026</span><span class="note">Monash FIT5222.</span></li>
+        <li><span class="title">LoRA fine-tuning of T5 and GPT-2</span><span class="when">2026</span><span class="note">Monash FIT5217.</span></li>
+        <li><span class="title">RAG menu generation with LLM-as-judge evaluation</span><span class="when">2026</span><span class="note">Monash FIT5217.</span></li>
+        <li><span class="title">Sequence-to-sequence recipe generation from scratch</span><span class="when">2026</span><span class="note">Monash FIT5217.</span></li>
+        <li><span class="title">Multi-agent reinforcement learning for robot coordination</span><span class="when">2026</span><span class="note">Monash FIT5226.</span></li>
+        <li><span class="title">Post-quantum secure encrypted email client</span><span class="when">2026</span><span class="note">Monash FIT5163.</span></li>
+        <li><span class="title">Pac-Man algorithm design</span><span class="when">2025</span><span class="note">Monash FIT5047.</span></li>
+        <li><span class="title"><a href="BlogMDP/">Pathfinding for a robot agent</a></span><span class="when">NTU</span><span class="note">Multidisciplinary design project.</span></li>
+        <li><span class="title">Facial recognition Kaggle competition</span><span class="when">NTU</span><span class="note">Machine learning course.</span></li>
+        <li><span class="title">Movie recommender from reviews</span><span class="when">NTU</span><span class="note">Neural networks course.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================= WRITE-UPS =================
+       One <li> per post. New posts go in /writing/<name>/index.html.
+       Start from writing/_template.html. -->
+  <section id="writing" class="section">
+    <h2>Write-ups</h2>
+    <p class="lede">Longer pieces explaining how things work and what I learned building them.</p>
+    <ul class="plain-list">
+      <li><span class="title"><a href="writing/uncertainty-explanations/">How sure is the model? Explaining AI predictions to people who aren't experts</a></span><span class="when">Thesis</span><span class="note">Why a bare percentage can mislead, and a design that keeps an LLM's explanation true to the model.</span></li>
+      <li><span class="title"><a href="writing/eeg-motor-imagery/">Reading imagined movement from the brain</a></span><span class="when">EEG</span><span class="note">How a noisy brain recording becomes a left, right or rest decision, step by step.</span></li>
+      <li><span class="title"><a href="writing/ai-dungeons-and-dragons/">AI Dungeons and Dragons</a></span><span class="when">Hackathon</span><span class="note">Keeping AI-drawn characters consistent while their mood changes.</span></li>
+      <li><span class="title">[Next write-up]</span><span class="when">Coming soon</span><span class="note">Copy a line above to add one.</span></li>
     </ul>
-  </div>
-</section>
+  </section>
 
-<footer>© 2027 Your Name · Built by hand.</footer>
+  <!-- ================= EDUCATION ================= -->
+  <section id="education" class="section">
+    <h2>Education</h2>
+    <ul class="timeline">
+      <li>
+        <h3>Master of Artificial Intelligence</h3>
+        <div class="meta">Monash University · Jul 2025 – present</div>
+        <p>Thesis on explaining ML predictions and their uncertainty to non-experts. Project Coordinator with the Monash Assistive Tech Team.</p>
+      </li>
+      <li>
+        <h3>Bachelor of Engineering (Computer Engineering)</h3>
+        <div class="meta">Nanyang Technological University · Graduated Jun 2024</div>
+        <p>Final-year project on EEG-based brain-computer interfaces at NTU's Centre for Brain Computer Research. 1st place, SCSE TechFest 2024 hackathon.</p>
+      </li>
+    </ul>
+  </section>
+
+  <!-- ================= SKILLS ================= -->
+  <section id="skills" class="section">
+    <h2>Skills</h2>
+    <div class="chip-groups">
+      <div><h3>Languages</h3><div class="chips"><span class="chip">Python</span><span class="chip">R</span><span class="chip">JavaScript</span><span class="chip">Java</span></div></div>
+      <div><h3>ML and AI</h3><div class="chips"><span class="chip">PyTorch</span><span class="chip">LLMs (local)</span><span class="chip">LangChain</span><span class="chip">LangGraph</span><span class="chip">Ollama</span><span class="chip">LoRA fine-tuning</span><span class="chip">RAG</span><span class="chip">Reinforcement learning</span></div></div>
+      <div><h3>Signals and generative media</h3><div class="chips"><span class="chip">MNE</span><span class="chip">EEG signal processing</span><span class="chip">SciPy</span><span class="chip">Stable Diffusion</span><span class="chip">ComfyUI</span><span class="chip">PsychoPy</span></div></div>
+      <div><h3>Other</h3><div class="chips"><span class="chip">Streamlit</span><span class="chip">REST APIs</span><span class="chip">Web scraping</span><span class="chip">Project coordination</span></div></div>
+    </div>
+  </section>
+
+  <!-- ================= INTERESTS ================= -->
+  <section id="interests" class="section">
+    <h2>Interests</h2>
+    <div class="grid">
+      <div class="card"><h3>Explainable AI</h3><p>Making a model's confidence something people can actually use.</p></div>
+      <div class="card"><h3>Brain-computer interfaces</h3><p>EEG, signal processing and games you control with your mind.</p></div>
+      <div class="card"><h3>Local and open-source AI</h3><p>Running capable models on hardware people already own.</p></div>
+      <div class="card"><h3>Assistive technology</h3><p>Project Coordinator with the Monash Assistive Tech Team.</p></div>
+      <div class="card"><h3>Games</h3><p>Lifelong gamer; I build small games and game-playing bots.</p></div>
+    </div>
+  </section>
+
+  <!-- ================= RESUME & CONTACT ================= -->
+  <section id="contact" class="section">
+    <h2>Resume and contact</h2>
+    <p class="lede">[Add a line on what you're looking for, such as AI and ML roles from 2027.]</p>
+    <ul class="contact-list">
+      <li><a href="assets/doc/divyansh-bhutra-resume-general.pdf">Resume (PDF) <span>[update]</span></a></li>
+      <li><a href="mailto:divyanshrbhutra@gmail.com">Email <span>divyanshrbhutra@gmail.com</span></a></li>
+      <li><a href="https://github.com/Divss12">GitHub <span>github.com/Divss12</span></a></li>
+      <li><a href="https://www.linkedin.com/in/divyansh-bhutra">LinkedIn <span>linkedin.com/in/divyansh-bhutra</span></a></li>
+    </ul>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">© 2026 Divyansh Bhutra</div>
+</footer>
 
 </body>
 </html>

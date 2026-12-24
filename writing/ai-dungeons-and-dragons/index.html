@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Dungeons and Dragons · Divyansh Bhutra</title>
+<meta name="description" content="A Dungeons and Dragons game master with generated character art, running on open-source models on your own computer. 1st place, SCSE TechFest 2024.">
+<link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body>
+<header class="site-header"><div class="wrap"><a class="brand" href="../../">Divyansh Bhutra</a><nav class="nav"><a href="../../#projects">Projects</a><a href="../../#writing">Write-ups</a><a href="../../#contact">Contact</a></nav></div></header>
+
+<article class="post">
+  <a class="back" href="../../#writing">← All write-ups</a>
+  <h1>AI Dungeons and Dragons: a game master that runs on your own computer</h1>
+  <p class="standfirst">1st place, SCSE TechFest 2024 hackathon (NTU), February 2024.</p>
+  <div class="meta">Hackathon · 3 days · Team of 4 · Llama 2, LangChain, Ollama, Stable Diffusion, ComfyUI</div>
+
+  <div class="figure-placeholder"><strong>Picture</strong>A character portrait and a generated background, side by side.</div>
+
+  <h2>Why I built it</h2>
+  <p>In early 2024 most AI apps were thin layers on top of a cloud AI service. TechFest's theme was AI in everyday life, with a focus on AI-generated content, and I'm a lifelong gamer. So I asked a simple question: could a full Dungeons and Dragons session, with a storyteller and pictures, run entirely on open-source models on our own hardware?</p>
+  <p>I signed up on my own and was placed in a team of four with people I hadn't met. I pitched the idea, did most of the build, and ran the demo.</p>
+
+  <h2>What it does</h2>
+  <p>You play a Dungeons and Dragons adventure by typing what your character does. An AI game master describes what happens and voices the characters you meet. As the story moves, the game shows illustrated portraits of those characters and backgrounds of where you are. The portraits change expression to match the mood of what's being said.</p>
+
+  <div class="figure-placeholder"><strong>Interactive: "Change their mood"</strong>Type a line, and a sentiment model in your browser picks the character's matching expression. Coming soon.</div>
+  <p class="caption">A re-creation of how the game chose expressions. The original ran a local sentiment model alongside Llama 2.</p>
+
+  <h2>How it works</h2>
+  <ul>
+    <li><strong>The storyteller:</strong> Meta's Llama 2, running locally through Ollama, with LangChain in the pipeline. Careful prompts gave it the game master role, a personality for each character, the scene's context, and hand-written example replies, so it stayed in character.</li>
+    <li><strong>The pictures:</strong> Stable Diffusion models in ComfyUI, called through its API, drew portraits and backgrounds.</li>
+    <li><strong>The same face, different moods:</strong> I kept each character's prompt and random seed fixed and used LoRAs (small add-on models that steer the image model) to change only the expression. The character stays recognisable while their mood changes.</li>
+    <li><strong>Choosing the mood:</strong> A small sentiment model read each line of dialogue and picked the matching portrait.</li>
+    <li><strong>The interface:</strong> SillyTavern, an open-source chat front end for role-play, which I adapted to show the generated images better.</li>
+  </ul>
+
+  <div class="figure-placeholder"><strong>Diagram</strong>Player text → Llama 2 game master → reply → sentiment model → portrait expression, with ComfyUI drawing scenes alongside.</div>
+
+  <h2>My part</h2>
+  <p>The idea, most of the build (prompt design and wiring the language model, the image pipeline and the interface together), and the pitch. Wiring is the real work here. The hard part of a 3-day hackathon is choosing parts that fit and getting them to work together reliably in front of judges.</p>
+
+  <h2>What I learned</h2>
+  <ul>
+    <li>Fixing the seed and swapping LoRAs is a simple, dependable way to keep generated characters consistent.</li>
+    <li>Example replies in a prompt do more to keep a model in character than long instructions do.</li>
+    <li>A demo people can take part in beats a slide deck. Ours ended with the judges playing the game, telling us what to type.</li>
+  </ul>
+
+  <h2>What's next</h2>
+  <p>The game had no long-term memory. Once early events fell out of the text the model could see, it forgot them. If I rebuilt it, I'd save short summaries of past events and pull the relevant ones back in each turn, so a campaign could run over many sessions. I'd also plan an overarching story for the game master to steer towards.</p>
+
+  <h2>Links</h2>
+  <ul>
+    <li><a href="../../BlogAIDND/">Original blog post</a> (February 2024, with screenshots)</li>
+    <li><a href="https://devpost.com/software/ai-d-d">DevPost listing</a></li>
+    <li><a href="https://www.youtube.com/watch?v=dXJcjxrziuo">Demo video</a></li>
+  </ul>
+</article>
+
+<footer class="site-footer"><div class="wrap">© 2026 Divyansh Bhutra</div></footer>
+</body>
+</html>
