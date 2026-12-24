@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio</title>
+<style>
+/* =========================================================
+   DESIGN KNOBS: change these to restyle the whole site.
+   Every colour, font, corner and spacing below reads from here.
+   ========================================================= */
+:root {
+  /* Colours (light mode) */
+  --bg: #f6f3ee;            /* page background */
+  --surface: #ffffff;       /* cards */
+  --text: #1b1a19;          /* main text */
+  --muted: #6b6560;         /* secondary text */
+  --line: #e4ded6;          /* borders */
+  --accent: #e4572e;        /* your signature colour */
+  --accent-2: #2e86ab;      /* second colour for tags */
+  --accent-text: #ffffff;   /* text on accent */
+
+  /* Type: system fonts, swap for any font you like */
+  --font-display: "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --font-body: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --title-size: clamp(2.4rem, 7vw, 4.5rem);
+
+  /* Shape and spacing */
+  --radius: 14px;           /* 0 = sharp brutalist, 24px = soft */
+  --border-width: 1px;      /* try 2px or 3px for a bold look */
+  --shadow: 0 1px 2px rgba(0,0,0,.04), 0 6px 20px rgba(0,0,0,.05);
+  --max-width: 1040px;
+  --gap: 20px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #141312; --surface: #1d1c1a; --text: #f1ede7; --muted: #a39d96;
+    --line: #2f2c29; --accent: #ff7a50; --accent-2: #5fb3d9; --accent-text: #141312;
+    --shadow: 0 1px 2px rgba(0,0,0,.3);
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #141312; --surface: #1d1c1a; --text: #f1ede7; --muted: #a39d96;
+  --line: #2f2c29; --accent: #ff7a50; --accent-2: #5fb3d9; --accent-text: #141312;
+  --shadow: 0 1px 2px rgba(0,0,0,.3);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font-body); line-height: 1.6; overflow-x: hidden; }
+a { color: var(--accent); }
+</style>
+</head>
+<body>
+
+<!-- ================= HERO / NAV ================= -->
+<header>
+  <nav style="max-width:var(--max-width);margin:0 auto;padding:18px 16px;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;justify-content:space-between;">
+    <a href="#top" style="font-family:var(--font-display);font-weight:700;font-size:1.2rem;color:var(--text);text-decoration:none;">YN<span style="color:var(--accent);">.</span></a>
+    <div style="display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.9rem;">
+      <a href="#projects" style="color:var(--muted);text-decoration:none;">Projects</a>
+      <a href="#writeups" style="color:var(--muted);text-decoration:none;">Write-ups</a>
+      <a href="#education" style="color:var(--muted);text-decoration:none;">Education</a>
+      <a href="#skills" style="color:var(--muted);text-decoration:none;">Skills</a>
+      <a href="#interests" style="color:var(--muted);text-decoration:none;">Interests</a>
+      <a href="#contact" style="color:var(--muted);text-decoration:none;">Contact</a>
+    </div>
+  </nav>
+  <div id="top" style="max-width:var(--max-width);margin:0 auto;padding:56px 16px 48px;">
+    <p style="margin:0 0 12px;font-family:var(--font-mono);font-size:.85rem;color:var(--accent);letter-spacing:.08em;text-transform:uppercase;">AI engineer · Melbourne</p>
+    <h1 style="margin:0;font-family:var(--font-display);font-size:var(--title-size);line-height:1.05;letter-spacing:-.02em;">Your Name</h1>
+    <p style="margin:18px 0 0;max-width:620px;font-size:1.15rem;color:var(--muted);">I build AI systems that people can understand and trust, from explaining model uncertainty to running language models on everyday laptops. <em>[Edit this one-line pitch.]</em></p>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:28px;">
+      <a href="#projects" style="background:var(--accent);color:var(--accent-text);padding:10px 18px;border-radius:var(--radius);text-decoration:none;font-weight:600;">See my work</a>
+      <a href="#contact" style="border:var(--border-width) solid var(--line);color:var(--text);padding:10px 18px;border-radius:var(--radius);text-decoration:none;font-weight:600;">Get in touch</a>
+    </div>
+  </div>
+</header>
+
+<style>
+.section { max-width: var(--max-width); margin: 0 auto; padding: 48px 16px; border-top: var(--border-width) solid var(--line); }
+.section-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 24px; }
+.section-head h2 { margin: 0; font-family: var(--font-display); font-size: clamp(1.6rem, 4vw, 2.2rem); }
+.section-head .num { font-family: var(--font-mono); color: var(--accent); font-size: .85rem; margin-right: 10px; }
+.section-head p { margin: 0; color: var(--muted); font-size: .95rem; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: var(--gap); }
+.card { background: var(--surface); border: var(--border-width) solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 20px; display: flex; flex-direction: column; gap: 10px; }
+.card h3 { margin: 0; font-size: 1.15rem; }
+.card p { margin: 0; color: var(--muted); font-size: .95rem; }
+.thumb { aspect-ratio: 16 / 9; border-radius: calc(var(--radius) - 6px); background: repeating-linear-gradient(45deg, var(--line) 0 10px, transparent 10px 20px); display: flex; align-items: center; justify-content: center; color: var(--muted); font-family: var(--font-mono); font-size: .8rem; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tag { font-family: var(--font-mono); font-size: .75rem; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--accent-2); color: var(--accent-2); }
+.card .links { display: flex; gap: 14px; font-size: .9rem; margin-top: auto; }
+.placeholder { border-style: dashed; box-shadow: none; background: transparent; }
+</style>
+
+<!-- ================= PROJECTS =================
+     To add a project: copy one <article class="card"> block and paste it inside the grid.
+     Swap the .thumb div for <img src="your-image.png" alt="..."> when you have a picture. -->
+<section id="projects" class="section">
+  <div class="section-head">
+    <h2><span class="num">01</span>Projects</h2>
+    <p>Things I've built.</p>
+  </div>
+  <div class="grid">
+    <article class="card">
+      <div class="thumb">image or demo gif</div>
+      <h3>Project title</h3>
+      <p>One or two sentences: the problem, what you built, and the result.</p>
+      <div class="tags"><span class="tag">Python</span><span class="tag">PyTorch</span></div>
+      <div class="links"><a href="#">Code</a><a href="#">Demo</a><a href="#">Write-up</a></div>
+    </article>
+    <article class="card">
+      <div class="thumb">image or demo gif</div>
+      <h3>Project title</h3>
+      <p>One or two sentences: the problem, what you built, and the result.</p>
+      <div class="tags"><span class="tag">Tag</span><span class="tag">Tag</span></div>
+      <div class="links"><a href="#">Code</a><a href="#">Demo</a></div>
+    </article>
+    <article class="card">
+      <div class="thumb">image or demo gif</div>
+      <h3>Project title</h3>
+      <p>One or two sentences: the problem, what you built, and the result.</p>
+      <div class="tags"><span class="tag">Tag</span></div>
+      <div class="links"><a href="#">Code</a></div>
+    </article>
+    <article class="card placeholder">
+      <h3>+ Next project</h3>
+      <p>Copy any card above and paste it here to add another.</p>
+    </article>
+  </div>
+</section>
+
+<style>
+.list { display: flex; flex-direction: column; gap: 12px; }
+.row { display: grid; grid-template-columns: 110px 1fr; gap: 16px; padding: 18px 20px; background: var(--surface); border: var(--border-width) solid var(--line); border-radius: var(--radius); text-decoration: none; color: var(--text); }
+.row time { font-family: var(--font-mono); font-size: .8rem; color: var(--muted); padding-top: 3px; }
+.row h3 { margin: 0 0 4px; font-size: 1.1rem; }
+.row p { margin: 0; color: var(--muted); font-size: .95rem; }
+@media (max-width: 520px) { .row { grid-template-columns: 1fr; gap: 4px; } }
+</style>
+
+<!-- ================= WRITE-UPS =================
+     To add a write-up: copy one <a class="row"> block. Point href at the post's page or a Notion/Medium link. -->
+<section id="writeups" class="section">
+  <div class="section-head">
+    <h2><span class="num">02</span>Write-ups</h2>
+    <p>Explaining things I've learned.</p>
+  </div>
+  <div class="list">
+    <a class="row" href="#">
+      <time>2027 · Jan</time>
+      <div><h3>Write-up title</h3><p>A one-line summary of what this explains and who it's for.</p></div>
+    </a>
+    <a class="row" href="#">
+      <time>2027 · Feb</time>
+      <div><h3>Write-up title</h3><p>A one-line summary of what this explains and who it's for.</p></div>
+    </a>
+    <a class="row" href="#">
+      <time>Date</time>
+      <div><h3>Write-up title</h3><p>A one-line summary of what this explains and who it's for.</p></div>
+    </a>
+  </div>
+</section>
+
+<style>
+.timeline { display: flex; flex-direction: column; gap: 0; border-left: 2px solid var(--accent); margin-left: 6px; }
+.edu { position: relative; padding: 0 0 28px 24px; }
+.edu::before { content: ""; position: absolute; left: -7px; top: 6px; width: 12px; height: 12px; border-radius: 50%; background: var(--bg); border: 2px solid var(--accent); }
+.edu h3 { margin: 0; font-size: 1.15rem; }
+.edu .meta { font-family: var(--font-mono); font-size: .8rem; color: var(--muted); margin: 2px 0 6px; }
+.edu p { margin: 0; color: var(--muted); font-size: .95rem; }
+</style>
+
+<!-- ================= EDUCATION ================= -->
+<section id="education" class="section">
+  <div class="section-head">
+    <h2><span class="num">03</span>Education</h2>
+  </div>
+  <div class="timeline">
+    <div class="edu">
+      <h3>Master of Artificial Intelligence</h3>
+      <div class="meta">Monash University · Jul 2025 – present</div>
+      <p>Thesis: a conversational agent that explains ML predictions and their uncertainty to non-experts. [Add key units or results.]</p>
+    </div>
+    <div class="edu">
+      <h3>Bachelor of Engineering, Computer Engineering</h3>
+      <div class="meta">Nanyang Technological University · [years]</div>
+      <p>[Add focus areas, final-year project or honours.]</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.skill-groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--gap); }
+.skill-groups h3 { margin: 0 0 10px; font-size: .85rem; font-family: var(--font-mono); text-transform: uppercase; letter-spacing: .08em; color: var(--accent); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { padding: 6px 12px; border-radius: var(--radius); background: var(--surface); border: var(--border-width) solid var(--line); font-size: .9rem; }
+</style>
+
+<!-- ================= SKILLS =================
+     Add a skill: copy a <span class="chip">. Add a group: copy a whole <div> block. -->
+<section id="skills" class="section">
+  <div class="section-head">
+    <h2><span class="num">04</span>Skills</h2>
+  </div>
+  <div class="skill-groups">
+    <div><h3>Languages</h3><div class="chips"><span class="chip">Python</span><span class="chip">[Add]</span><span class="chip">[Add]</span></div></div>
+    <div><h3>ML &amp; AI</h3><div class="chips"><span class="chip">Machine learning</span><span class="chip">LLMs</span><span class="chip">Uncertainty explanation</span><span class="chip">EEG signal processing</span></div></div>
+    <div><h3>Tools</h3><div class="chips"><span class="chip">[Add]</span><span class="chip">[Add]</span><span class="chip">[Add]</span></div></div>
+    <div><h3>Other</h3><div class="chips"><span class="chip">Project coordination</span><span class="chip">[Add]</span></div></div>
+  </div>
+</section>
+
+<style>
+.interests { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: var(--gap); }
+.interest { padding: 18px; border-radius: var(--radius); background: var(--surface); border: var(--border-width) solid var(--line); }
+.interest .icon { font-size: 1.4rem; color: var(--accent); font-family: var(--font-mono); }
+.interest h3 { margin: 6px 0 4px; font-size: 1.05rem; }
+.interest p { margin: 0; color: var(--muted); font-size: .9rem; }
+</style>
+
+<!-- ================= INTERESTS ================= -->
+<section id="interests" class="section">
+  <div class="section-head">
+    <h2><span class="num">05</span>Interests</h2>
+  </div>
+  <div class="interests">
+    <div class="interest"><div class="icon">◎</div><h3>Assistive tech</h3><p>Project coordinator with the Monash Assistive Tech Team.</p></div>
+    <div class="interest"><div class="icon">∿</div><h3>Brain-computer interfaces</h3><p>Measuring focus with EEG.</p></div>
+    <div class="interest"><div class="icon">▣</div><h3>Local LLMs</h3><p>Running models on everyday laptops.</p></div>
+    <div class="interest"><div class="icon">♠</div><h3>Game AI</h3><p>Poker bots and competitions.</p></div>
+  </div>
+</section>
+
+<style>
+.contact { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--gap); align-items: start; }
+.cta { background: var(--accent); color: var(--accent-text); border-radius: var(--radius); padding: 28px; }
+.cta h3 { margin: 0 0 8px; font-family: var(--font-display); font-size: 1.6rem; }
+.cta p { margin: 0 0 18px; opacity: .9; }
+.cta a { display: inline-block; background: var(--accent-text); color: var(--accent); padding: 10px 18px; border-radius: var(--radius); text-decoration: none; font-weight: 600; }
+.links-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.links-list a { display: flex; justify-content: space-between; padding: 14px 18px; background: var(--surface); border: var(--border-width) solid var(--line); border-radius: var(--radius); color: var(--text); text-decoration: none; }
+.links-list span { color: var(--muted); font-family: var(--font-mono); font-size: .85rem; }
+footer { max-width: var(--max-width); margin: 0 auto; padding: 32px 16px 48px; color: var(--muted); font-size: .85rem; border-top: var(--border-width) solid var(--line); }
+</style>
+
+<!-- ================= RESUME & CONTACT ================= -->
+<section id="contact" class="section">
+  <div class="section-head">
+    <h2><span class="num">06</span>Resume &amp; contact</h2>
+  </div>
+  <div class="contact">
+    <div class="cta">
+      <h3>Let's talk.</h3>
+      <p>Open to AI and ML engineering roles from mid-2027. [Edit this line.]</p>
+      <a href="#">Download resume (PDF)</a>
+    </div>
+    <ul class="links-list">
+      <li><a href="mailto:you@example.com">Email <span>you@example.com</span></a></li>
+      <li><a href="#">GitHub <span>github.com/yourname</span></a></li>
+      <li><a href="#">LinkedIn <span>linkedin.com/in/yourname</span></a></li>
+    </ul>
+  </div>
+</section>
+
+<footer>© 2027 Your Name · Built by hand.</footer>
+
+</body>
+</html>
