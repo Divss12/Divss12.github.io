@@ -133,13 +133,13 @@
       drawTrace(els.canvas, clean, 120);
       const wrap = document.createElement('div');
       wrap.innerHTML = `<div class="row"><button type="button" class="mix" aria-pressed="false">CSP-style mix: off</button></div>
-        <svg class="scatter" viewBox="0 0 320 220" role="img" aria-label="Scatter of 40 simulated blocks, left and right"></svg>`;
+        <svg class="scatter" style="max-width:420px" viewBox="0 0 320 240" role="img" aria-label="Scatter of 40 simulated blocks, left and right"></svg>`;
       els.extra.appendChild(wrap);
       // 20 left and 20 right blocks, as mu power on each side (with heavy person-to-person noise).
       const pts = []; const r = rng(99);
       for (let k = 0; k < 40; k++) {
-        const left = k % 2 === 0, base = 0.6 + r() * 0.8;             // overall loudness varies a lot
-        const a = base * (left ? 1 : 0.55) + 0.18 * gauss(r), b = base * (left ? 0.55 : 1) + 0.18 * gauss(r);
+        const left = k % 2 === 0, base = 0.3 + r() * 2.2;             // overall loudness varies a lot between people
+        const a = base * (left ? 1 : 0.6) * (1 + 0.12 * gauss(r)), b = base * (left ? 0.6 : 1) * (1 + 0.12 * gauss(r));
         pts.push({ left, a, b });
       }
       const btn = wrap.querySelector('.mix'), svg = wrap.querySelector('.scatter');
@@ -150,13 +150,13 @@
         const P = pts.map(p => mixed ? { ...p, x: (p.a - p.b) / (p.a + p.b), y: (p.a + p.b) / 2 } : { ...p, x: p.a, y: p.b });
         const xs = P.map(p => p.x), ys = P.map(p => p.y);
         const sx = v => 30 + (v - Math.min(...xs)) / (Math.max(...xs) - Math.min(...xs)) * 270;
-        const sy = v => 190 - (v - Math.min(...ys)) / (Math.max(...ys) - Math.min(...ys)) * 170;
+        const sy = v => 215 - (v - Math.min(...ys)) / (Math.max(...ys) - Math.min(...ys)) * 185;
         svg.innerHTML = P.map(p => p.left
           ? `<circle cx="${sx(p.x)}" cy="${sy(p.y)}" r="5" fill="${C3}"/>`
           : `<rect x="${sx(p.x) - 4.5}" y="${sy(p.y) - 4.5}" width="9" height="9" fill="${C4}"/>`).join('')
-          + `<text x="160" y="214" text-anchor="middle" font-size="11" fill="currentColor">${mixed ? 'Left side vs right side, after the mix' : 'Mu power at C3'}</text>`
+          + `<text x="160" y="236" text-anchor="middle" font-size="11" fill="currentColor">${mixed ? 'Left side vs right side, after the mix' : 'Mu power at C3'}</text>`
           + `<text x="10" y="110" font-size="11" fill="currentColor" transform="rotate(-90 10 110)" text-anchor="middle">${mixed ? 'Overall loudness' : 'Mu power at C4'}</text>`
-          + `<circle cx="230" cy="12" r="5" fill="${C3}"/><text x="240" y="16" font-size="11" fill="currentColor">left</text><rect x="270" y="7" width="9" height="9" fill="${C4}"/><text x="283" y="16" font-size="11" fill="currentColor">right</text>`;
+          + `<circle cx="36" cy="10" r="5" fill="${C3}"/><text x="46" y="14" font-size="11" fill="currentColor">left (circles)</text><rect x="126" y="5" width="9" height="9" fill="${C4}"/><text x="139" y="14" font-size="11" fill="currentColor">right (squares)</text>`;
       };
       btn.addEventListener('click', () => { mixed = !mixed; draw(); }); draw();
       els.explain.textContent = 'Each dot is one simulated block. Raw power overlaps because some people are just "louder" than others. A spatial mix, like common spatial patterns, compares the two sides instead, and the clouds pull apart left to right.';
