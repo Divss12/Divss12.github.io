@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sentence embedding explorer · Divyansh Bhutra</title>
+<meta name="description" content="Type two sentences, turn them into embeddings in your browser, and see how the vectors compare.">
+<link rel="stylesheet" href="../assets/css/site.css?v=4">
+</head>
+<body>
+<header class="site-header"><div class="wrap"><a class="brand" href="../">Divyansh Bhutra</a><nav class="nav"><a href="../#projects">Projects</a><a href="../#writing">Write-ups</a><a href="../#contact">Contact</a></nav></div></header>
+
+<article class="post">
+  <a class="back" href="../#projects">← All projects</a>
+  <h1>Sentence embedding explorer</h1>
+  <p class="standfirst">An embedding model turns a sentence into a list of numbers, so that sentences with similar meanings get similar lists. Type two sentences and compare theirs.</p>
+  <div class="meta">Interactive · 2026 · JavaScript, Transformers.js</div>
+
+  <noscript><p class="noscript-fallback">This page runs a small AI model in your browser, so it needs JavaScript.</p></noscript>
+
+  <form class="interactive" id="embed-form" hidden>
+    <h2 class="panel-title">Your sentences</h2>
+    <label for="s1">Sentence 1</label>
+    <div class="row"><input id="s1" type="text" maxlength="300" autocomplete="off" value="The cat sat on the mat."></div>
+    <label for="s2">Sentence 2</label>
+    <div class="row"><input id="s2" type="text" maxlength="300" autocomplete="off" value="A kitten rested on the rug."></div>
+    <div class="row"><button type="submit" class="primary" id="compare">Compare</button></div>
+    <p class="explain" id="status" role="status">The first comparison downloads about 27 MB. Your sentences stay on your device.</p>
+    <div class="bar" id="progress" hidden><span style="width:0"></span></div>
+    <p class="explain">Or start from an example:</p>
+    <div class="row" id="examples"></div>
+  </form>
+
+  <div id="results" hidden>
+    <section class="interactive" aria-labelledby="score-title">
+      <h2 class="panel-title" id="score-title">How similar are they?</h2>
+      <p class="score" id="score"></p>
+      <div id="scale"></div>
+      <p class="explain" id="score-note"></p>
+    </section>
+
+    <section class="interactive" aria-labelledby="vec-title">
+      <h2 class="panel-title" id="vec-title">The two vectors</h2>
+      <p class="explain">Each square is one of the 384 numbers, read left to right, top to bottom. Point at a square to see its value.</p>
+      <div class="legend"><span>negative</span><i class="ramp" aria-hidden="true"></i><span>positive</span></div>
+      <h3>Sentence 1</h3><div class="strip" id="strip-a"></div>
+      <h3>Sentence 2</h3><div class="strip" id="strip-b"></div>
+      <h3>Multiplied together</h3><div class="strip" id="strip-p"></div>
+      <p class="explain" id="product-note"></p>
+      <details>
+        <summary>See all the numbers</summary>
+        <div class="row"><button type="button" id="copy">Copy both vectors as JSON</button><span class="explain" id="copy-note" role="status"></span></div>
+        <div class="number-table" tabindex="0" role="region" aria-label="All 384 values"><table><thead><tr><th>Position</th><th>Sentence 1</th><th>Sentence 2</th><th>Product</th></tr></thead><tbody id="numbers"></tbody></table></div>
+      </details>
+    </section>
+
+    <section class="interactive" aria-labelledby="map-title">
+      <h2 class="panel-title" id="map-title">Where they sit among other sentences</h2>
+      <p class="explain">Hollow dots are 16 reference sentences on four topics. Filled dots are yours. Point at a dot to read it.</p>
+      <div id="map"></div>
+      <p class="explain" id="map-note"></p>
+      <h3>Closest reference sentences, using all 384 numbers</h3>
+      <div class="two-col" id="nearest"></div>
+    </section>
+
+    <section class="interactive" aria-labelledby="tok-title">
+      <h2 class="panel-title" id="tok-title">What the model actually reads</h2>
+      <p class="explain">Before anything else, the text is cut into tokens: whole words or pieces of words, each with an ID number. "##" marks a piece that continues the word before it. [CLS] and [SEP] are markers the model adds at the start and end.</p>
+      <h3>Sentence 1</h3><div class="tokens" id="tokens-a"></div>
+      <h3>Sentence 2</h3><div class="tokens" id="tokens-b"></div>
+    </section>
+  </div>
+
+  <h2>How it works</h2>
+  <ol>
+    <li><strong>Split into tokens.</strong> The sentence becomes a list of ID numbers.</li>
+    <li><strong>Look up a starting vector for each token.</strong> At this point "bank" has the same vector in every sentence.</li>
+    <li><strong>Mix in context.</strong> Six layers let the tokens influence each other, so "bank" near "river" drifts away from "bank" near "money".</li>
+    <li><strong>Average.</strong> The token vectors are averaged into one vector of 384 numbers for the whole sentence, then scaled to length 1.</li>
+    <li><strong>Compare.</strong> Cosine similarity measures how closely two vectors point the same way: 1 is the same direction, 0 is unrelated.</li>
+  </ol>
+  <p class="highlight"><strong>similarity = (A · B) / (‖A‖ × ‖B‖)</strong><br>A and B are the two sentence vectors. A · B means multiply the numbers in matching positions and add up the results. ‖A‖ and ‖B‖ are the lengths of the vectors. Both lengths are 1 here, so the similarity is just A · B.</p>
+
+  <h2>Is this what happens inside a chatbot?</h2>
+  <p>Partly. Large language models (LLMs) also split text into tokens, look up a vector for each and mix in context. But they keep a vector per token and use them to predict the next token. They don't normally squeeze a sentence into one vector.</p>
+  <p>This page uses a separate, much smaller model, <a href="https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2">all-MiniLM-L6-v2</a>, trained to compare sentences. Models like it often work alongside LLMs, for example to find the right documents for a chatbot to read.</p>
+
+  <h2>Reading the results carefully</h2>
+  <ul>
+    <li><strong>The score isn't a percentage.</strong> It is only useful next to other scores from the same model, which is why the scale shows reference averages.</li>
+    <li><strong>Similar doesn't mean "agrees".</strong> "I love this film" and "I hate this film" score 0.73, higher than the 0.60 for the cat and the kitten, which mean nearly the same thing.</li>
+    <li><strong>Single numbers rarely mean anything by themselves.</strong> There is no "animal" position. Meaning is spread across the whole vector.</li>
+    <li><strong>The map is a rough sketch.</strong> It squeezes 384 numbers into 2, so trust the similarity scores over distances on the map.</li>
+    <li><strong>The model was trained mainly on English,</strong> so other languages will give unreliable scores.</li>
+  </ul>
+</article>
+
+<div class="chart-tip" id="tip" hidden></div>
+<footer class="site-footer"><div class="wrap">© 2026 Divyansh Bhutra</div></footer>
+<script src="embeddings.js?v=1"></script>
+</body>
+</html>
