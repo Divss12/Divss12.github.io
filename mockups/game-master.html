@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Mockup: Game master | Divyansh Bhutra</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@400..700&family=Grenze:wght@400;600&display=swap">
+<style>
+/* The idea: a tiny text adventure. Every scene leads to real work,
+   and the plain route stays on screen for anyone in a hurry. */
+:root { --wine:#5c1530; --deep:#430d22; --bone:#fde7d0; --candle:#ffb938; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--wine); color:var(--bone); font:400 1.3rem/1.45 "Grenze",Georgia,serif; }
+a { color:inherit; text-underline-offset:.2em; }
+:focus-visible { outline:3px solid var(--candle); outline-offset:4px; }
+.page { min-height:100svh; max-width:1280px; margin:auto; padding:22px clamp(20px,4vw,56px) 36px; display:flex; flex-direction:column; }
+header { display:flex; flex-wrap:wrap; gap:6px 26px; align-items:baseline; }
+h1 { margin:0 auto 0 0; font:600 1.8rem/1.1 "Grenze Gotisch",serif; }
+main { flex:1; display:grid; grid-template-columns:minmax(0,1fr) minmax(220px,340px); gap:32px clamp(32px,7vw,110px); align-items:center; padding-top:28px; }
+#scene { min-height:460px; }
+h2 { margin:0 0 .3em; font:500 clamp(2.7rem,6.4vw,5.4rem)/.95 "Grenze Gotisch",serif; color:var(--candle); text-wrap:balance; }
+h2:focus { outline:none; }
+#text { margin:0 0 1em; max-width:33em; font-size:clamp(1.3rem,2vw,1.55rem); }
+#choices { list-style:none; margin:0; padding:0; max-width:34em; }
+#choices li { border-top:1px solid #95465f; } #choices li:last-child { border-bottom:1px solid #95465f; }
+#choices a, #choices button { all:unset; box-sizing:border-box; display:block; width:100%; padding:11px 0; cursor:pointer; font-weight:600; transition:padding .15s, background .15s; }
+#choices a:hover, #choices button:hover { background:var(--deep); padding-left:14px; }
+#choices a { text-decoration:underline; text-underline-offset:.2em; }
+#choices :focus-visible { outline:3px solid var(--candle); }
+#die { all:unset; display:block; cursor:pointer; text-align:center; width:100%; }
+#die:focus-visible { outline:3px solid var(--candle); outline-offset:8px; }
+#die svg { display:block; width:100%; overflow:visible; transition:transform .7s cubic-bezier(.2,.8,.2,1); }
+#die span { display:block; margin-top:14px; }
+#die text { font:600 58px "Grenze Gotisch",serif; fill:var(--wine); text-anchor:middle; }
+@media (max-width:760px) {
+  main { grid-template-columns:1fr; gap:24px; align-items:start; } #scene { min-height:0; }
+  #die { display:grid; grid-template-columns:96px 1fr; gap:18px; align-items:center; text-align:left; } #die span { margin:0; }
+}
+@media (prefers-reduced-motion:reduce) { * { transition:none !important; } }
+@media (max-width:600px) { h1 { width:100%; } }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <h1>Divyansh Bhutra</h1>
+    <span>In a hurry?</span>
+    <a href="../full.html#projects">Projects</a>
+    <a href="../assets/doc/divyansh-bhutra-resume-general.pdf">Resume</a>
+    <a href="mailto:divyanshrbhutra@gmail.com">Email me</a>
+  </header>
+  <main>
+    <section id="scene">
+      <h2 id="title" tabindex="-1"></h2>
+      <p id="text"></p>
+      <ul id="choices"></ul>
+    </section>
+    <button id="die" type="button">
+      <svg viewBox="0 0 200 220" aria-hidden="true">
+        <g stroke="#5c1530" stroke-width="3" stroke-linejoin="round">
+          <path fill="#ffd27a" d="M100 4 8 57 100 38ZM100 4 192 57 100 38Z"/>
+          <path fill="#ffb938" d="M8 57 100 38 48 146ZM192 57 100 38 152 146Z"/>
+          <path fill="#f39a2d" d="M8 57 48 146 8 163ZM192 57 152 146 192 163ZM48 146H152L100 216Z"/>
+          <path fill="#dc7f22" d="M8 163 48 146 100 216ZM192 163 152 146 100 216Z"/>
+          <path fill="#fde7d0" d="M100 38 48 146H152Z"/>
+        </g>
+        <text id="face" x="100" y="128">20</text>
+      </svg>
+      <span id="dieLabel">Roll for a random side project</span>
+    </button>
+  </main>
+</div>
+<script>
+// Each scene: title, text, and choices. A choice goes to another scene (go) or a page (href).
+const scenes = {
+  door:{ title:"You open the door.", text:"I look up from an unfinished chess game. “Come in. I'm Divyansh, an AI engineer in Melbourne. What brings you here?”",
+    choices:[["I'm hiring","hire"],["Show me something you won","won"],["Read my mind","mind"],["I'm only here to play","play"]] },
+  hire:{ title:"I clear a chair for you.", text:"“I'm doing a Master of AI at Monash, after a Computer Engineering degree at NTU. I build AI that people can understand and run themselves. Where shall we start?”",
+    choices:[["Take the resume","../assets/doc/divyansh-bhutra-resume-general.pdf"],["Ask about the thesis","thesis"],["See all the projects","../full.html#projects"],["Go back to the door","door"]] },
+  won:{ title:"A dragon, built in three days.", text:"“A hackathon, four strangers, and a game master that ran entirely on our own hardware. We ended the demo with the judges playing. We came first.”",
+    choices:[["Read how it worked","../writing/ai-dungeons-and-dragons/"],["Ask what came next","thesis"],["Go back to the door","door"]] },
+  mind:{ title:"Hold still. Think “left”.", text:"“I can't do it from here. With 32 electrodes and 10 people, I built a pipeline to tell left from right from rest. Brains turn out to be very noisy.”",
+    choices:[["Read the EEG study","../writing/eeg-motor-imagery/"],["Go back to the door","door"]] },
+  thesis:{ title:"“How sure are you?”", text:"“That's the question I'm working on. When a model gives you a risk, how should it say how sure it is? I'm building an agent that answers without making things up.”",
+    choices:[["Read about the thesis","../writing/uncertainty-explanations/"],["Say you're hiring","hire"],["Go back to the door","door"]] },
+  play:{ title:"A good reason to visit.", text:"“Most of these work. The chess one is a longer story.”",
+    choices:[["Fly Deep Space Dash","https://divss12.itch.io/deep-space-dash"],["Get lost in a maze","../mazegenerator/"],["Try the unfinished chess game","../fantasychess/"],["Go back to the door","door"]] }
+};
+const finds = [
+  ["A maze that solves itself.","../mazegenerator/","Enter the maze"],
+  ["A colony of small squares.","../gameoflife/","Watch them live and die"],
+  ["A machine that compares sentences.","../embeddings/","Give it two sentences"],
+  ["A small ship, a lot of enemies.","https://divss12.itch.io/deep-space-dash","Fly Deep Space Dash"],
+  ["A chess game, nearly.","../fantasychess/","See how far I got"]
+];
+const $ = id => document.getElementById(id);
+function show(s, focus = true) {
+  $("title").textContent = s.title; $("text").textContent = s.text;
+  $("choices").replaceChildren(...s.choices.map(([label, to]) => {
+    const li = document.createElement("li"), el = document.createElement(scenes[to] ? "button" : "a");
+    el.textContent = label;
+    if (scenes[to]) { el.type = "button"; el.onclick = () => show(scenes[to]); } else el.href = to;
+    li.append(el); return li;
+  }));
+  if (focus) $("title").focus({ preventScroll:innerWidth > 760 });
+}
+let turns = 0, last = -1;
+$("die").onclick = () => {
+  let n; do n = 1 + Math.floor(Math.random() * 20); while ((n - 1) % finds.length === last);
+  last = (n - 1) % finds.length;
+  const [title, href, label] = finds[last];
+  document.querySelector("#die svg").style.transform = `rotate(${++turns * 360}deg)`;
+  $("face").textContent = n; $("dieLabel").textContent = `You rolled ${n}. Roll again`;
+  show({ title, text:`You rolled ${n}. Behind a stack of notebooks, you find one of my side projects.`, choices:[[label, href],["Go back to the door","door"]] });
+};
+show(scenes.door, false);
+</script>
+</body>
+</html>
