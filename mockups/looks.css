@@ -1,0 +1,108 @@
+/* Preview only: colour looks and picture styles layered on top of home.css.
+   LOOKS set colours and font. PICTURES set how project images sit in their cards. */
+
+/* ---------- LOOKS ---------- */
+:root[data-look="ocean"] {
+  color-scheme: light; --display: "Manrope", system-ui, sans-serif; --body: var(--display);
+  --band: #1746d1; --on-band: #fff; --highlight: #ffd23f; --on-highlight: #14204a;
+  --page: #eef4ff; --card: #fff; --card-2: #f1f6ff; --text: #14204a; --muted: #4f5d85; --link: #1746d1; --shadow: 23 50 140;
+  --hero: radial-gradient(52% 90% at 96% -8%, #d62f68 0, transparent 70%), radial-gradient(60% 80% at 62% 108%, #0b6fc4 0, transparent 72%), linear-gradient(115deg, #2434c4, #1757dd);
+  --backdrop: radial-gradient(50vw 60vw at 100% 30%, #ffe0d9 0, transparent 70%), radial-gradient(55vw 60vw at 0 65%, #cfe6ff 0, transparent 70%), #eef4ff;
+  --tint-dark: #1c2f9c; --tint-light: #dbe9ff;
+}
+:root[data-look="lagoon"] {
+  color-scheme: light; --display: "Onest", system-ui, sans-serif; --body: var(--display);
+  --band: #00705f; --on-band: #fff; --highlight: #ffdc4a; --on-highlight: #0b332d;
+  --page: #edfaf5; --card: #fff; --card-2: #effbf6; --text: #0b332d; --muted: #47685f; --link: #007561; --shadow: 0 84 70;
+  --hero: radial-gradient(46% 85% at 98% -10%, #4f7f08 0, transparent 70%), radial-gradient(60% 80% at 45% 112%, #007d7a 0, transparent 72%), linear-gradient(115deg, #00594f, #007d68);
+  --backdrop: radial-gradient(50vw 60vw at 100% 28%, #f3f7b9 0, transparent 70%), radial-gradient(55vw 60vw at 0 62%, #bff0e6 0, transparent 70%), #edfaf5;
+  --tint-dark: #00574c; --tint-light: #d6f7ea;
+}
+:root[data-look="sunrise"] {
+  color-scheme: light; --display: "Outfit", system-ui, sans-serif; --body: var(--display);
+  --band: #ff8a66; --on-band: #40102f; --highlight: #40102f; --on-highlight: #fff;
+  --page: #fff3f1; --card: #fff; --card-2: #fff4f0; --text: #40102f; --muted: #78506a; --link: #b81f5a; --shadow: 150 40 70;
+  --hero: radial-gradient(55% 95% at 100% -5%, #ffd35c 0, transparent 70%), radial-gradient(60% 85% at 20% 112%, #ff86ab 0, transparent 72%), linear-gradient(115deg, #ff8f6b, #ff9d6e);
+  --backdrop: radial-gradient(50vw 60vw at 100% 30%, #ffe7b0 0, transparent 70%), radial-gradient(55vw 60vw at 0 65%, #ffd3e2 0, transparent 70%), #fff3f1;
+  --tint-dark: #7d1650; --tint-light: #ffe3d3;
+}
+:root[data-look="night"] {
+  color-scheme: dark; --display: "Sora", system-ui, sans-serif; --body: var(--display);
+  --band: #151a45; --on-band: #f3f4ff; --highlight: #ff7eb0; --on-highlight: #23092f;
+  --page: #111536; --card: #20264f; --card-2: #1a2047; --text: #f3f4ff; --muted: #b3b9e3; --link: #6fe3e1; --shadow: 3 5 25;
+  --hero: radial-gradient(55% 95% at 98% -8%, #b32f7d 0, transparent 70%), radial-gradient(60% 85% at 30% 115%, #0f6f8c 0, transparent 72%), linear-gradient(115deg, #1b2057, #2a2570);
+  --backdrop: radial-gradient(50vw 60vw at 100% 30%, #3d2360 0, transparent 70%), radial-gradient(55vw 60vw at 0 65%, #12405c 0, transparent 70%), #111536;
+  --tint-dark: #232a6b; --tint-light: #cfe3ff;
+}
+
+/* Cleaner type: one family, calmer spacing */
+h1, h2, h3 { letter-spacing: -.02em; }
+h1 { font-weight: 700; letter-spacing: -.03em; line-height: 1.04; }
+h3 { font-weight: 650; }
+[data-look="night"] body { font-size: 1rem; }
+[data-look="night"] .intro p { font-size: 1.0625rem; }
+
+/* Depth: glowing bands, soft backdrop, raised cards */
+body { background: var(--backdrop); }
+.hero { background: var(--hero); }
+footer { background: var(--hero); }
+.links .resume { background: linear-gradient(180deg, color-mix(in srgb, var(--highlight), #fff 22%), var(--highlight)); color: var(--on-highlight); box-shadow: 0 1px 0 rgb(255 255 255 / .45) inset, 0 8px 20px -6px rgb(var(--shadow) / .55); transition: transform .2s, box-shadow .2s; }
+.links .resume:hover { background: linear-gradient(180deg, color-mix(in srgb, var(--highlight), #fff 34%), var(--highlight)); transform: translateY(-2px); box-shadow: 0 1px 0 rgb(255 255 255 / .45) inset, 0 14px 26px -6px rgb(var(--shadow) / .6); }
+.project {
+  background: linear-gradient(180deg, var(--card), var(--card-2)); border-radius: 18px;
+  box-shadow: 0 1px 2px rgb(var(--shadow) / .12), 0 8px 22px -8px rgb(var(--shadow) / .22);
+  transition: transform .32s cubic-bezier(.2, 1.3, .4, 1), box-shadow .32s;
+}
+.project h3 a::after { border-radius: 18px; }
+@media (hover: hover) {
+  .project:hover { transform: translateY(-9px) scale(1.025); z-index: 2; box-shadow: 0 3px 6px rgb(var(--shadow) / .12), 0 30px 46px -14px rgb(var(--shadow) / .48); }
+}
+.project:has(a:focus-visible) { transform: translateY(-9px) scale(1.025); z-index: 2; }
+.project:has(a):active { transform: translateY(-3px) scale(1); }
+.project:has(a):hover img { transform: none; }
+/* Cards that open something carry a small button; it fills in when the card lifts */
+.project .action { align-self: flex-start; margin-top: 6px; padding: 5px 14px; border-radius: 99px; background: color-mix(in srgb, var(--link) 13%, transparent); font-size: .9375rem; transition: background .2s, color .2s; }
+.project:has(a):hover .action, .project:has(a:focus-visible) .action { background: var(--link); color: var(--card); text-decoration: none; }
+
+/* ---------- PICTURES ---------- */
+.pic { position: relative; overflow: hidden; }
+.pic img { transition: filter .3s; }
+
+/* Framed: every picture is the same rounded print on the same mount */
+[data-pictures="framed"] .pic { margin: 12px 12px 0; border-radius: 10px; box-shadow: 0 6px 14px -6px rgb(var(--shadow) / .5); }
+[data-pictures="framed"] .pic::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgb(var(--shadow) / .14); }
+[data-pictures="framed"] .text { padding-top: 14px; }
+
+/* One colour: pictures share the page colour, and return to full colour on hover */
+[data-pictures="tinted"] .pic { isolation: isolate; }
+[data-pictures="tinted"] .pic img { filter: grayscale(1) contrast(1.08); }
+[data-pictures="tinted"] .pic::before, [data-pictures="tinted"] .pic::after { content: ""; position: absolute; inset: 0; z-index: 1; transition: opacity .3s; }
+[data-pictures="tinted"] .pic::before { background: var(--tint-light); mix-blend-mode: multiply; }
+[data-pictures="tinted"] .pic::after { background: var(--tint-dark); mix-blend-mode: screen; }
+[data-pictures="tinted"] .project:is(:hover, :has(a:focus-visible)) .pic img { filter: none; }
+[data-pictures="tinted"] .project:is(:hover, :has(a:focus-visible)) .pic::before, [data-pictures="tinted"] .project:is(:hover, :has(a:focus-visible)) .pic::after { opacity: 0; }
+
+/* Blended: pictures melt into the card instead of ending in a hard line */
+[data-pictures="blended"] .pic { -webkit-mask: linear-gradient(#000 62%, transparent); mask: linear-gradient(#000 62%, transparent); }
+[data-pictures="blended"] .text { padding-top: 4px; }
+
+@media (max-width: 700px) {
+  .project:nth-child(n+5) .pic img { min-height: 130px; }
+  [data-pictures="framed"] .project:nth-child(n+5) .pic { margin: 10px 0 10px 10px; }
+  [data-pictures="blended"] .project:nth-child(n+5) .pic { -webkit-mask: linear-gradient(90deg, #000 62%, transparent); mask: linear-gradient(90deg, #000 62%, transparent); }
+  [data-pictures="blended"] .project:nth-child(n+5) .text { padding-top: 14px; }
+}
+@media (prefers-reduced-motion: reduce) { .project:hover, .project:has(a:focus-visible) { transform: none; } }
+
+/* ---------- SWITCHER (not part of the design) ---------- */
+.switcher { position: fixed; z-index: 20; left: 50%; bottom: 14px; translate: -50% 0; display: flex; gap: 8px 26px; padding: 11px 20px; border-radius: 16px; background: #14161f; color: #fff; font: 500 14px/1.4 system-ui, sans-serif; box-shadow: 0 12px 40px rgb(0 0 0 / .4); }
+.switcher fieldset { display: flex; align-items: center; gap: 3px; border: 0; margin: 0; padding: 0; white-space: nowrap; }
+.switcher legend { float: left; padding: 0 8px 0 0; color: #b9bccb; }
+.switcher label { cursor: pointer; }
+.switcher input { position: absolute; opacity: 0; }
+.switcher span { display: block; padding: 5px 11px; border-radius: 9px; }
+.switcher span:hover { background: #2c303f; }
+.switcher :checked + span { background: #fff; color: #14161f; }
+.switcher :focus-visible + span { outline: 2px solid #ffd23f; outline-offset: 2px; }
+body { padding-bottom: 0; } footer { padding-bottom: 130px; }
+@media (max-width: 860px) { .switcher { flex-direction: column; width: calc(100% - 20px); padding: 10px 12px; } .switcher fieldset { justify-content: space-between; } .switcher legend { display: none; } .switcher span { padding: 5px 9px; } }

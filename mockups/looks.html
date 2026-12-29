@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en" data-look="ocean" data-pictures="framed">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Preview: looks to explore</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Divyansh Bhutra is an AI engineer in Melbourne and a Master of AI student at Monash University. Projects, skills and resume.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&family=Onest:wght@400..800&family=Outfit:wght@400..800&family=Sora:wght@400..800&display=swap">
+<link rel="stylesheet" href="../assets/css/home.css?v=1">
+<link rel="stylesheet" href="looks.css">
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <nav aria-label="Sections">
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="intro">
+      <div>
+        <h1>Divyansh Bhutra</h1>
+        <p>I'm an AI engineer in Melbourne, studying for a Master of AI at Monash. I build AI that people can understand and run themselves. I'm also a lifelong gamer, so a few of these projects are playable.</p>
+      </div>
+      <ul class="links">
+        <li><a class="resume" href="../assets/doc/divyansh-bhutra-resume-general.pdf">View my resume</a></li>
+        <li><a href="https://github.com/Divss12"><i class="icon" style="--i:url(https://cdn.jsdelivr.net/npm/simple-icons@13/icons/github.svg)"></i>GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/divyansh-bhutra"><i class="icon" style="--i:url(https://cdn.jsdelivr.net/npm/simple-icons@13/icons/linkedin.svg)"></i>LinkedIn</a></li>
+        <li><a href="mailto:divyanshrbhutra@gmail.com"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 6l9 7 9-7"/></svg>Email</a></li>
+      </ul>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- ================= PROJECTS =================
+       One <li class="project"> per project. "My favourites" shows them in the order
+       written here, so move a block up to feature it. data-date="YYYY-MM" is used by
+       "Newest first"; projects without one go last. Images live in assets/img/projects. -->
+  <section id="projects" class="wrap">
+    <span id="writing"></span>
+    <div class="heading">
+      <h2>Projects</h2>
+      <div class="sort" role="group" aria-label="Order of projects" hidden>
+        <button type="button" data-sort="picks" aria-pressed="true">My favourites</button>
+        <button type="button" data-sort="newest" aria-pressed="false">Newest first</button>
+      </div>
+    </div>
+    <ul class="grid" id="grid">
+      <li class="project" data-date="2027-01">
+        <div class="pic"><img src="../assets/img/projects/uncertainty.svg" alt="" width="400" height="300"></div>
+        <div class="text">
+          <h3><a href="../writing/uncertainty-explanations/">How sure is the model?</a></h3>
+          <p>My master's thesis: an AI agent that explains a prediction, and how far to trust it, to people who aren't experts.</p>
+          <p class="when">Monash thesis, in progress</p>
+          <p class="action" aria-hidden="true">Read the write-up</p>
+        </div>
+      </li>
+      <li class="project" data-date="2024-02">
+        <div class="pic"><img src="../assets/img/projects/ai-dnd.jpg" alt="" width="400" height="300"></div>
+        <div class="text">
+          <h3><a href="../writing/ai-dungeons-and-dragons/">AI Dungeons and Dragons</a></h3>
+          <p>An AI storyteller with character art that changes mood, all running on our own computers. Built in 3 days.</p>
+          <p class="when">Hackathon winner, 2024</p>
+          <p class="action" aria-hidden="true">Read the write-up</p>
+        </div>
+      </li>
+      <li class="project" data-date="2024-04">
+        <div class="pic"><img src="../assets/img/projects/eeg.svg" alt="" width="400" height="300"></div>
+        <div class="text">
+          <h3><a href="../writing/eeg-motor-imagery/">Reading imagined movement</a></h3>
+          <p>I ran a 10-person EEG study and built the pipeline that tells left, right or rest from brain signals.</p>
+          <p class="when">NTU final-year project, 2024</p>
+          <p class="action" aria-hidden="true">Read the write-up</p>
+        </div>
+      </li>
+      <li class="project" data-date="2023-03">
+        <div class="pic"><picture><source srcset="../assets/img/projects/deep-space-dash-still.png" media="(prefers-reduced-motion: reduce)"><img src="../assets/img/projects/deep-space-dash.webp" alt="" width="400" height="300"></picture></div>
+        <div class="text">
+          <h3><a href="https://divss12.itch.io/deep-space-dash">Deep Space Dash</a></h3>
+          <p>A procedural space game with its own engine and music, in JavaScript.</p>
+          <p class="when">Personal project, 2023</p>
+          <p class="action" aria-hidden="true">Play it</p>
+        </div>
+      </li>
+      <li class="project" data-date="2026-12">
+        <div class="pic"><img src="../assets/img/projects/embeddings.svg" alt="" width="400" height="300"></div>
+        <div class="text">
+          <h3><a href="../embeddings/">Sentence embedding explorer</a></h3>
+          <p>Type two sentences and see how alike an AI thinks they are, right in your browser.</p>
+          <p class="when">Personal project, 2026</p>
+          <p class="action" aria-hidden="true">Try it</p>
+        </div>
+      </li>
+      <li class="project" data-date="2022-12">
+        <div class="pic"><img src="../assets/img/projects/robot-car.jpg" alt="" width="400" height="300"></div>
+        <div class="text">
+          <h3><a href="../BlogMDP/">Pathfinding robot car</a></h3>
+          <p>A small robot that plans its route around obstacles and recognises the images on them.</p>
+          <p class="when">NTU team project, 2022</p>
+          <p class="action" aria-hidden="true">Read the blog post</p>
+        </div>
+      </li>
+      <li class="project" data-date="2025-07">
+        <div class="pic"><img src="../assets/img/projects/call-flagging.svg" alt="" width="400" height="300"></div>
+        <div class="text">
+          <h3>Telehealth call flagging</h3>
+          <p>A tool that analyses telehealth calls and flags the ones that need attention.</p>
+          <p class="when">M-Swasth internship, 2025</p>
+        </div>
+      </li>
+      <li class="project">
+        <div class="pic"><img src="../assets/img/projects/maze.png" alt="" width="400" height="300"></div>
+        <div class="text">
+          <h3><a href="../mazegenerator/">Maze generator and solver</a></h3>
+          <p>Watch a maze carve itself, then watch the computer find its way out.</p>
+          <p class="when">Personal project</p>
+          <p class="action" aria-hidden="true">Play it</p>
+        </div>
+      </li>
+      <li class="project" data-date="2025-07">
+        <div class="pic"><img src="../assets/img/projects/nurse-chatbot.svg" alt="" width="400" height="300" loading="lazy"></div>
+        <div class="text">
+          <h3>Training chatbot for nurses</h3>
+          <p>A chatbot that helps train nurses and call agents.</p>
+          <p class="when">M-Swasth internship, 2025</p>
+        </div>
+      </li>
+      <li class="project" data-date="2026-06">
+        <div class="pic"><img src="../assets/img/projects/local-llm.svg" alt="" width="400" height="300" loading="lazy"></div>
+        <div class="text">
+          <h3>Local AI on ordinary laptops</h3>
+          <p>Getting language models to run well on mid-range machines.</p>
+          <p class="when">Personal project, 2026</p>
+        </div>
+      </li>
+      <li class="project" data-date="2026-06">
+        <div class="pic"><img src="../assets/img/projects/poker-bot.svg" alt="" width="400" height="300" loading="lazy"></div>
+        <div class="text">
+          <h3>Poker bot</h3>
+          <p>A bot that plays poker, built at a Monash coding hackathon.</p>
+          <p class="when">Hackathon, 2026</p>
+        </div>
+      </li>
+      <li class="project">
+        <div class="pic"><picture><source srcset="../assets/img/projects/game-of-life-still.png" media="(prefers-reduced-motion: reduce)"><img class="whole" src="../assets/img/projects/game-of-life.gif" alt="" width="400" height="300" loading="lazy"></picture></div>
+        <div class="text">
+          <h3><a href="../gameoflife/">Conway's Game of Life</a></h3>
+          <p>Draw some cells, press start and see what survives.</p>
+          <p class="when">Personal project</p>
+          <p class="action" aria-hidden="true">Play it</p>
+        </div>
+      </li>
+      <li class="project" data-date="2025-07">
+        <div class="pic"><img src="../assets/img/projects/telehealth-platform.svg" alt="" width="400" height="300" loading="lazy"></div>
+        <div class="text">
+          <h3>Telehealth platform</h3>
+          <p>A management platform and dashboards for a telehealth service.</p>
+          <p class="when">M-Swasth internship, 2025</p>
+        </div>
+      </li>
+      <li class="project" data-date="2026-06">
+        <div class="pic"><img src="../assets/img/projects/daily-coach.svg" alt="" width="400" height="300" loading="lazy"></div>
+        <div class="text">
+          <h3>AI daily coach</h3>
+          <p>An open-source agent that runs on my own machine and helps with tasks and habits.</p>
+          <p class="when">Personal project, 2026</p>
+        </div>
+      </li>
+      <li class="project" data-date="2026-06">
+        <div class="pic"><img src="../assets/img/projects/robot-team.svg" alt="" width="400" height="300" loading="lazy"></div>
+        <div class="text">
+          <h3>Robots that work together</h3>
+          <p>Multi-agent reinforcement learning for robot coordination.</p>
+          <p class="when">Monash coursework, 2026</p>
+        </div>
+      </li>
+      <li class="project" data-date="2024-07">
+        <div class="pic"><img src="../assets/img/projects/stable-diffusion.svg" alt="" width="400" height="300" loading="lazy"></div>
+        <div class="text">
+          <h3>Image generation for art students</h3>
+          <p>Set up Stable Diffusion locally for NTU's art school and mentored 20 students.</p>
+          <p class="when">NTU teaching assistant, 2024</p>
+        </div>
+      </li>
+      <li class="project" data-date="2026-06">
+        <div class="pic"><img src="../assets/img/projects/photo-sketch.svg" alt="" width="400" height="300" loading="lazy"></div>
+        <div class="text">
+          <h3>Photo to sketch</h3>
+          <p>An image classifier that learns from photos and still works on sketches. Kaggle competition.</p>
+          <p class="when">Monash coursework, 2026</p>
+        </div>
+      </li>
+      <li class="project" data-date="2023-05">
+        <div class="pic"><img class="whole on-black" src="../assets/img/projects/ey-internship.jpg" alt="" width="400" height="300" loading="lazy"></div>
+        <div class="text">
+          <h3><a href="../BlogInternship/">HR task automation</a></h3>
+          <p>A Java program that automates HR tasks using REST APIs.</p>
+          <p class="when">EY internship, 2023</p>
+          <p class="action" aria-hidden="true">Read the blog post</p>
+        </div>
+      </li>
+      <li class="project" data-date="2026-06">
+        <div class="pic"><img src="../assets/img/projects/railway.svg" alt="" width="400" height="300" loading="lazy"></div>
+        <div class="text">
+          <h3>Railway pathfinding</h3>
+          <p>Routing trains without collisions, using A* search in Flatland.</p>
+          <p class="when">Monash coursework, 2026</p>
+        </div>
+      </li>
+      <li class="project" data-date="2026-06">
+        <div class="pic"><img src="../assets/img/projects/lora.svg" alt="" width="400" height="300" loading="lazy"></div>
+        <div class="text">
+          <h3>Fine-tuning T5 and GPT-2</h3>
+          <p>Adapting language models cheaply with LoRA.</p>
+          <p class="when">Monash coursework, 2026</p>
+        </div>
+      </li>
+      <li class="project" data-date="2026-06">
+        <div class="pic"><img src="../assets/img/projects/rag-menu.svg" alt="" width="400" height="300" loading="lazy"></div>
+        <div class="text">
+          <h3>Menu writer with RAG</h3>
+          <p>Generates menus from retrieved documents, with another AI model judging the results.</p>
+          <p class="when">Monash coursework, 2026</p>
+        </div>
+      </li>
+      <li class="project" data-date="2026-06">
+        <div class="pic"><img src="../assets/img/projects/secure-email.svg" alt="" width="400" height="300" loading="lazy"></div>
+        <div class="text">
+          <h3>Post-quantum email</h3>
+          <p>An encrypted email client designed to withstand quantum computers.</p>
+          <p class="when">Monash coursework, 2026</p>
+        </div>
+      </li>
+      <li class="project">
+        <div class="pic"><img src="../assets/img/projects/chess.png" alt="" width="400" height="300" loading="lazy"></div>
+        <div class="text">
+          <h3><a href="../fantasychess/">Chess with a twist</a></h3>
+          <p>A chess-inspired game for two players online. Still unfinished.</p>
+          <p class="when">Personal project, in progress</p>
+          <p class="action" aria-hidden="true">See it so far</p>
+        </div>
+      </li>
+      <li class="project" data-date="2025-02">
+        <div class="pic"><img src="../assets/img/projects/social-profiles.svg" alt="" width="400" height="300" loading="lazy"></div>
+        <div class="text">
+          <h3>Social profile analysis</h3>
+          <p>Collects and cleans social media data to analyse profiles.</p>
+          <p class="when">GreyOrange Media internship, 2025</p>
+        </div>
+      </li>
+      <li class="project" data-date="2023-03">
+        <div class="pic"><img src="../assets/img/projects/soccer-tweets.svg" alt="" width="400" height="300" loading="lazy"></div>
+        <div class="text">
+          <h3>Football results from tweets</h3>
+          <p>Predicting match results from the mood of tweets. PyTorch and Streamlit.</p>
+          <p class="when">Personal project, 2023</p>
+        </div>
+      </li>
+      <li class="project">
+        <div class="pic"><img src="../assets/img/projects/hindi-urdu.svg" alt="" width="400" height="300" loading="lazy"></div>
+        <div class="text">
+          <h3>Hindi–Urdu learning tool</h3>
+          <p>Converts between the two scripts to help people learn them. Still unfinished.</p>
+          <p class="when">Personal project, in progress</p>
+        </div>
+      </li>
+      <li class="project" data-date="2026-06">
+        <div class="pic"><img src="../assets/img/projects/recipes.svg" alt="" width="400" height="300" loading="lazy"></div>
+        <div class="text">
+          <h3>Recipe writer from scratch</h3>
+          <p>A sequence-to-sequence model that writes recipes.</p>
+          <p class="when">Monash coursework, 2026</p>
+        </div>
+      </li>
+      <li class="project">
+        <div class="pic"><img src="../assets/img/projects/sg-hazards.svg" alt="" width="400" height="300" loading="lazy"></div>
+        <div class="text">
+          <h3>Singapore hazard warnings</h3>
+          <p>An Android app that uses government data to warn about risks such as UV and dengue.</p>
+          <p class="when">Personal project</p>
+        </div>
+      </li>
+      <li class="project">
+        <div class="pic"><img src="../assets/img/projects/place-names.svg" alt="" width="400" height="300" loading="lazy"></div>
+        <div class="text">
+          <h3>Fantasy place names</h3>
+          <p>Invents names for places that don't exist, using an n-gram model.</p>
+          <p class="when">Personal project</p>
+        </div>
+      </li>
+      <li class="project">
+        <div class="pic"><img src="../assets/img/projects/tic-tac-toe.png" alt="" width="400" height="300" loading="lazy"></div>
+        <div class="text">
+          <h3>Tic-tac-toe, stretched</h3>
+          <p>Bigger boards, more players and optional gravity. Still unfinished.</p>
+          <p class="when">Personal project, in progress</p>
+        </div>
+      </li>
+      <li class="project" data-date="2025-10">
+        <div class="pic"><img src="../assets/img/projects/pac-maze.svg" alt="" width="400" height="300" loading="lazy"></div>
+        <div class="text">
+          <h3>Pac-Man agents</h3>
+          <p>Designing algorithms that play Pac-Man.</p>
+          <p class="when">Monash coursework, 2025</p>
+        </div>
+      </li>
+      <li class="project">
+        <div class="pic"><img src="../assets/img/projects/movie-recommender.svg" alt="" width="400" height="300" loading="lazy"></div>
+        <div class="text">
+          <h3>Movie recommender</h3>
+          <p>Suggests films based on written reviews.</p>
+          <p class="when">NTU coursework</p>
+        </div>
+      </li>
+      <li class="project">
+        <div class="pic"><img src="../assets/img/projects/face-recognition.svg" alt="" width="400" height="300" loading="lazy"></div>
+        <div class="text">
+          <h3>Face recognition</h3>
+          <p>My entry to a class Kaggle competition.</p>
+          <p class="when">NTU coursework</p>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <div class="wrap about">
+    <section id="skills">
+      <h2>Skills</h2>
+      <div class="groups">
+        <div class="group">
+          <h3>Languages</h3>
+          <ul>
+            <li><i class="icon" style="--i:url(https://cdn.jsdelivr.net/npm/simple-icons@13/icons/python.svg)"></i>Python</li>
+            <li><i class="icon" style="--i:url(https://cdn.jsdelivr.net/npm/simple-icons@13/icons/r.svg)"></i>R</li>
+            <li><i class="icon" style="--i:url(https://cdn.jsdelivr.net/npm/simple-icons@13/icons/javascript.svg)"></i>JavaScript</li>
+            <li><i class="icon" style="--i:url(https://cdn.jsdelivr.net/npm/simple-icons@13/icons/openjdk.svg)"></i>Java</li>
+          </ul>
+        </div>
+        <div class="group">
+          <h3>AI and machine learning</h3>
+          <ul>
+            <li><i class="icon" style="--i:url(https://cdn.jsdelivr.net/npm/simple-icons@13/icons/pytorch.svg)"></i>PyTorch</li>
+            <li><i class="icon" style="--i:url(https://cdn.jsdelivr.net/npm/simple-icons@13/icons/langchain.svg)"></i>LangChain</li>
+            <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h.01M19 6h.01M12 18h.01M7 6h10M6 8l5 8M18 8l-5 8"/></svg>LangGraph</li>
+            <li><i class="icon" style="--i:url(https://cdn.jsdelivr.net/npm/simple-icons@13/icons/ollama.svg)"></i>Ollama</li>
+            <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H4zM2 20h20M8 9l2 2-2 2M12.500 13H16"/></svg>Local LLMs</li>
+            <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10M16 5v4M8 15v4"/></svg>LoRA fine-tuning</li>
+            <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v5M6 3v18h5M14 3v4h4M16 15a3 3 0 1 0 .01 0M18.200 20.200 21 23"/></svg>RAG</li>
+            <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.500-3.500M4 3v5h5M4 13a8 8 0 0 0 14.500 3.500M20 21v-5h-5"/></svg>Reinforcement learning</li>
+          </ul>
+        </div>
+        <div class="group">
+          <h3>Signals and images</h3>
+          <ul>
+            <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h4l2-7 4 15 3-11 2 3h5"/></svg>EEG processing</li>
+            <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 .01 0M12 8h.01M8 12h.01M16 12h.01M12 16h.01"/></svg>MNE</li>
+            <li><i class="icon" style="--i:url(https://cdn.jsdelivr.net/npm/simple-icons@13/icons/scipy.svg)"></i>SciPy</li>
+            <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v12H3zM12 16v4M8 20h8M12 8a2 2 0 1 0 .01 0"/></svg>PsychoPy</li>
+            <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v16H3zM3 16l5-5 4 4 3-3 6 6M16 8h.01"/></svg>Stable Diffusion</li>
+            <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h6v5H3zM3 15h6v5H3zM16 9h5v6h-5zM9 6.500c4 0 3 5.500 7 5.500M9 17.500c4 0 3-5.500 7-5.500"/></svg>ComfyUI</li>
+          </ul>
+        </div>
+        <div class="group">
+          <h3>Building and working</h3>
+          <ul>
+            <li><i class="icon" style="--i:url(https://cdn.jsdelivr.net/npm/simple-icons@13/icons/streamlit.svg)"></i>Streamlit</li>
+            <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4c-3 0-3 2-3 4s0 4-2 4c2 0 2 2 2 4s0 4 3 4M16 4c3 0 3 2 3 4s0 4 2 4c-2 0-2 2-2 4s0 4-3 4"/></svg>REST APIs</li>
+            <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 .01 0M3 12h18M12 3c-5 5-5 13 0 18M12 3c5 5 5 13 0 18"/></svg>Web scraping</li>
+            <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6l1.500 1.500L8 5M4 13l1.500 1.500L8 12M12 6h8M12 13h8M12 20h8M5 20h.01"/></svg>Project coordination</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="education">
+      <h2>Education</h2>
+      <h3>Master of Artificial Intelligence</h3>
+      <p class="when">Monash University, July 2025 to now</p>
+      <p>My thesis is on explaining AI predictions and their uncertainty. I also coordinate projects for the Monash Assistive Tech Team.</p>
+      <h3>Bachelor of Engineering, Computer Engineering</h3>
+      <p class="when">Nanyang Technological University, graduated June 2024</p>
+      <p>My final-year project was on brain-computer interfaces, at NTU's Centre for Brain Computer Research.</p>
+    </section>
+  </div>
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <h2>Say hello</h2>
+    <p><a class="address" href="mailto:divyanshrbhutra@gmail.com">divyanshrbhutra@gmail.com</a></p>
+    <ul class="links">
+      <li><a class="resume" href="../assets/doc/divyansh-bhutra-resume-general.pdf">View my resume</a></li>
+      <li><a href="https://github.com/Divss12"><i class="icon" style="--i:url(https://cdn.jsdelivr.net/npm/simple-icons@13/icons/github.svg)"></i>GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/divyansh-bhutra"><i class="icon" style="--i:url(https://cdn.jsdelivr.net/npm/simple-icons@13/icons/linkedin.svg)"></i>LinkedIn</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script>
+// Reorders the project grid. Without JavaScript the page simply shows the favourites order.
+(() => {
+  const grid = document.getElementById("grid"), sort = document.querySelector(".sort");
+  const picks = [...grid.children];
+  const newest = [...picks].sort((a, b) => (b.dataset.date || "").localeCompare(a.dataset.date || ""));
+  const calm = matchMedia("(prefers-reduced-motion: reduce)");
+  picks.forEach((el, n) => el.style.viewTransitionName = "project-" + n);
+  sort.hidden = false;
+  sort.addEventListener("click", event => {
+    const button = event.target.closest("button");
+    if (!button || button.getAttribute("aria-pressed") === "true") return;
+    sort.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b === button));
+    const apply = () => grid.append(...(button.dataset.sort === "newest" ? newest : picks));
+    document.startViewTransition && !calm.matches ? document.startViewTransition(apply) : apply();
+  });
+})();
+</script>
+<form class="switcher" aria-label="Preview options">
+  <fieldset><legend>Colours</legend><label><input type="radio" name="look" value="ocean"><span>Ocean</span></label><label><input type="radio" name="look" value="lagoon"><span>Lagoon</span></label><label><input type="radio" name="look" value="sunrise"><span>Sunrise</span></label><label><input type="radio" name="look" value="night"><span>Night</span></label></fieldset>
+  <fieldset><legend>Pictures</legend><label><input type="radio" name="pictures" value="framed"><span>Framed</span></label><label><input type="radio" name="pictures" value="tinted"><span>One colour</span></label><label><input type="radio" name="pictures" value="blended"><span>Blended</span></label><label><input type="radio" name="pictures" value="plain"><span>As they are</span></label></fieldset>
+</form>
+<script>
+// The choice is kept in the address, so a combination can be bookmarked or shared.
+(() => {
+  const root = document.documentElement, form = document.querySelector(".switcher"), query = new URLSearchParams(location.search);
+  for (const name of ["look", "pictures"]) {
+    const wanted = [...form.elements[name]].find(i => i.value === query.get(name));
+    if (wanted) root.dataset[name] = wanted.value;
+    form.elements[name].value = root.dataset[name];
+  }
+  form.addEventListener("change", event => {
+    root.dataset[event.target.name] = event.target.value;
+    query.set(event.target.name, event.target.value);
+    try { history.replaceState(null, "", "?" + query + location.hash); } catch {}
+  });
+})();
+</script>
+</body>
+</html>

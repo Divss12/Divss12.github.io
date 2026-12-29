@@ -1,0 +1,81 @@
+/* Preview only. Electric with Cells, plus accent, font and name options.
+   Loaded after home.css, looks.css and dark.css. */
+
+/* ---------- ACCENT: coloured text and labels. Cyan stays the main light. ---------- */
+:root[data-look="electric"] { --accent: 40 214 255; --link: rgb(var(--accent)); }
+:root[data-accent="pink"] { --accent: 255 102 186; --neon-2: 236 42 146; }
+:root[data-accent="violet"] { --accent: 184 156 255; --neon-2: 112 72 255; }
+:root[data-accent="yellow"] { --accent: 255 225 77; --neon-2: 52 96 255; }
+.about h2, footer h2 { color: rgb(var(--accent)); }
+.sort button[aria-pressed="true"] { color: rgb(var(--accent)); border-color: rgb(var(--accent)); }
+.project h3 a { transition: color .2s; }
+.project:has(a):hover h3 a { color: rgb(var(--accent)); }
+
+/* ---------- FONT: headings, menu and buttons. Longer text stays in Manrope. ---------- */
+:root[data-font] { --body: "Manrope", system-ui, sans-serif; }
+:root[data-font="manrope"] { --display: "Manrope", system-ui, sans-serif; }
+:root[data-font="chakra"] { --display: "Chakra Petch", "Manrope", sans-serif; }
+:root[data-font="oxanium"] { --display: "Oxanium", "Manrope", sans-serif; }
+:root[data-font="rajdhani"] { --display: "Rajdhani", "Manrope", sans-serif; }
+.hero nav, .links, .sort, .action { font-family: var(--display); }
+:root:not([data-font="manrope"]) :is(h1, h2, h3) { letter-spacing: -.005em; }
+:root:not([data-font="manrope"]) .project .action { font-size: 1rem; }
+[data-font="rajdhani"] :is(.hero nav, .links, .sort) { font-size: 1.15rem; font-weight: 600; }
+[data-font="rajdhani"] .project h3 { font-size: 1.4rem; line-height: 1.1; }
+[data-font="rajdhani"] .group h3, [data-font="rajdhani"] #education h3 { font-size: 1.35rem; }
+[data-font="rajdhani"] h2 { font-size: 2.3rem; }
+[data-font="rajdhani"] .project .action { font-size: 1.1rem; }
+
+/* ---------- INTRO: name front and centre ---------- */
+.hero nav { justify-content: center; position: relative; z-index: 3; }
+.intro.centred { display: block; text-align: center; margin-top: 0; }
+.name { position: relative; height: 272px; --w: min(36vw, 460px); }
+.name h1 { position: absolute; z-index: 2; left: 0; right: 0; top: 106px; font-size: clamp(2.7rem, 8.6vw, 6.75rem); line-height: 1; text-shadow: 0 0 34px var(--page), 0 0 12px var(--page); }
+[data-font="rajdhani"] .name h1 { font-size: clamp(3.1rem, 10vw, 7.75rem); }
+.centred p { position: relative; z-index: 2; margin: 0 auto; max-width: 43em; text-wrap: balance; }
+.centred .links { position: relative; z-index: 2; display: flex; justify-content: center; gap: 10px 28px; margin-top: 18px; }
+.centred .links .resume { width: auto; }
+
+/* The same name in three more scripts, sunk into the background.
+   - Layers: scripts, then the moving cells, then everything else. The cells drift over the letters.
+   - Colours are solid, not see-through. Letters in Devanagari and Nastaliq overlap where they
+     join, and see-through ink would show each join as a brighter patch.
+   - --w is the width of the whole name. Each font-size is worked out from it, so all three match. */
+.hero > .wrap { z-index: auto; }
+#backdrop { z-index: 1; }
+main > .wrap, footer > .wrap { z-index: 2; }
+.scripts { position: absolute; inset: 0; z-index: 0; pointer-events: none; user-select: none; }
+.scripts span { position: absolute; white-space: nowrap; line-height: 1; }
+.deva { font: 700 calc(var(--w) / 4.48) "Rajdhani", "Noto Sans Devanagari", sans-serif; color: color-mix(in srgb, rgb(var(--accent)) 40%, var(--page)); }
+.urdu { font: 500 calc(var(--w) / 4.83) "Noto Nastaliq Urdu", serif; color: color-mix(in srgb, rgb(var(--neon)) 40%, var(--page)); }
+.ipa  { font: 500 calc(var(--w) / 7.25) "Noto Sans", sans-serif; color: color-mix(in srgb, rgb(150 170 255) 46%, var(--page)); }
+[data-scripts="none"] .scripts { display: none; }
+[data-scripts="none"] .name { height: 178px; }
+[data-scripts="none"] .name h1 { top: 34px; }
+
+/* All three at once: Devanagari and Urdu above, IPA below */
+[data-scripts="all"] .deva { left: 0; top: 12px; }
+[data-scripts="all"] .urdu { right: 0; top: 12px; }
+[data-scripts="all"] .ipa { left: 50%; translate: -50% 0; top: 200px; }
+
+/* One at a time. Each is wiped in and out in its reading direction, never faded. */
+[data-scripts="turns"] .name { --w: min(76vw, 900px); }
+[data-scripts="turns"] .scripts span { left: 50%; translate: -50% 0; clip-path: inset(-60% 105% -60% -5%); animation: wipe-right 18s infinite; }
+[data-scripts="turns"] .scripts .deva { top: 10px; }
+[data-scripts="turns"] .scripts .urdu { top: 0; animation: wipe-left 18s 6s infinite; }
+[data-scripts="turns"] .scripts .ipa { top: 4px; animation-delay: 12s; }
+@keyframes wipe-right { 0% { clip-path: inset(-60% 105% -60% -5%); } 7%, 27% { clip-path: inset(-60% -5% -60% -5%); } 33%, 100% { clip-path: inset(-60% -5% -60% 105%); } }
+@keyframes wipe-left { 0% { clip-path: inset(-60% -5% -60% 105%); } 7%, 27% { clip-path: inset(-60% -5% -60% -5%); } 33%, 100% { clip-path: inset(-60% 105% -60% -5%); } }
+[data-motion="off"][data-scripts="turns"] .scripts span { animation: none; }
+[data-motion="off"][data-scripts="turns"] .scripts .deva { clip-path: none; }
+
+@media (max-width: 700px) {
+  .name { height: 176px; --w: 43vw; }
+  .name h1 { top: 70px; }
+  .centred .links { gap: 8px 20px; } .centred .links li:first-child { flex-basis: 100%; }
+  [data-scripts="all"] .deva { top: 24px; } [data-scripts="all"] .urdu { top: 24px; } [data-scripts="all"] .ipa { top: 130px; }
+  [data-scripts="turns"] .scripts .deva { top: 30px; } [data-scripts="turns"] .scripts .urdu { top: 26px; } [data-scripts="turns"] .scripts .ipa { top: 34px; }
+}
+@media (prefers-reduced-motion: reduce) { [data-scripts="turns"] .scripts span { animation: none; } [data-scripts="turns"] .scripts .deva { clip-path: none; } }
+
+.switcher { flex-wrap: wrap; justify-content: center; width: max-content; max-width: calc(100% - 20px); }
