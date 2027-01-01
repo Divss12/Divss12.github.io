@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>We built a poker bot in 48 hours · Divyansh Bhutra</title>
+<meta name="description" content="Four of us built a poker bot in a weekend for the MAC Poker Bot Hackathon at Monash. The hard part was knowing if it was any good.">
+<link rel="stylesheet" href="../../assets/css/site.css?v=4">
+</head>
+<body>
+<header class="site-header"><div class="wrap"><a class="brand" href="../../">Divyansh Bhutra</a><nav class="nav"><a href="../../#projects">Projects</a><a href="../../#writing">Write-ups</a><a href="../../#contact">Contact</a></nav></div></header>
+
+<article class="post">
+  <a class="back" href="../../#writing">← All write-ups</a>
+  <h1>We built a poker bot in 48 hours. The hard part was knowing if it was any good.</h1>
+  <p class="standfirst">Four teammates, four different bots, and one seat at the table.</p>
+  <div class="meta">MAC Poker Bot Hackathon · Monash, 2026 · Python</div>
+
+  <p>On the second day of the MAC poker hackathon, our bot was up 616 chips over its first five practice games against other teams. That looked fine until I split the games by who was sitting at the table.</p>
+  <p>Three of them included a bot that made a huge raise on nearly every hand, whatever its cards. Once I adjusted for lucky cards, our winnings against that one opponent accounted for all of our profit. In the two games without it, we had finished fifth out of six. Both times.</p>
+
+  <h2>The setup</h2>
+  <p>Four of us had a weekend to write a Python bot for no-limit Texas hold'em, the kind of poker where you can bet everything you have at any point. Games were 100 hands long, and the bot had 30 seconds of thinking time per game plus a tenth of a second per hand. It couldn't use the network or call an AI model while playing. Opponents were anonymous, and the bot forgot everything between games, so it had 100 hands to work out who it was up against.</p>
+  <p>Scoring went by finishing position in each game. Winning by one chip was worth the same as winning by five hundred.</p>
+  <p>We used Claude Code to help write the code, which meant we could build ideas quickly. We ended up with more of them than we knew how to judge.</p>
+
+  <h2>Four bots, one seat</h2>
+  <p>My teammates and I each went a different way. My branch was rule-based: estimate the chance of winning, compare it with the price of calling, and adjust to each opponent's habits. One teammate trained a small neural network, a program that learns patterns from examples, by replaying the same hand once for every possible action. Another built a Q-table, which is a big lookup table of how well each action has worked out in each situation. They followed it with an engine that picks the action with the highest expected value, meaning the one that wins the most chips on average. The fourth built replicas of the bots on the leaderboard so we had something realistic to practise against.</p>
+  <p>The network looked like the winner. Playing the same cards against opponents it had never seen, it outscored our early rule-based bot in 32 of 36 rounds. It also wanted to play almost half its starting hands, a habit that a good opponent would punish, so it needed a guard to rein it in.</p>
+  <p>Then I tested the guarded version against my newer rules, using opponents neither had been tuned on. The rules finished 82% of the way from last to first on average, and the network 77%. Adding the network on top of my rules didn't help, and retraining it made things worse.</p>
+  <p>It did teach me something, though. It had been beating my bot by bluffing small and betting big only with strong hands, while I folded to the small bets and paid off the big ones. I fixed that in the rules.</p>
+
+  <h2>Looking at real games</h2>
+  <p>Next I went through the replays of our practice games. What stood out was how much other bots cared about price. The pot is the pile of chips being played for, and the bigger the bet next to it, the more often they gave up.</p>
+
+  <table class="bars">
+    <caption>How often other bots folded, by size of bet</caption>
+    <tbody>
+      <tr><th scope="row">Under a third of the pot</th><td><div class="bar-row"><span style="--share:.27"></span>27%</div></td></tr>
+      <tr><th scope="row">A third to three quarters</th><td><div class="bar-row"><span style="--share:.48"></span>48%</div></td></tr>
+      <tr><th scope="row">Three quarters to 1.5 times</th><td><div class="bar-row"><span style="--share:.70"></span>70%</div></td></tr>
+      <tr><th scope="row">Over 1.5 times the pot</th><td><div class="bar-row"><span style="--share:.75"></span>75%</div></td></tr>
+    </tbody>
+  </table>
+
+  <p>My bot had assumed a much flatter curve. In practice it was bluffing too small and betting its good hands too big, which is backwards. The fix was a handful of constants.</p>
+  <p>In the first test, the new numbers gained 0.31 points per game, give or take 0.29. On fresh cards the gain was 0.18, give or take 0.27. It was probably an improvement, but I couldn't call it proven. Most of our changes ended up somewhere like that.</p>
+
+  <section class="interactive" id="noise-demo" hidden aria-labelledby="noise-title">
+    <span class="label">Simulated</span>
+    <h3 id="noise-title">How many games until you can tell?</h3>
+    <p>Bot B really is better than Bot A. At a table of six, where first place is worth 5 points and last is worth 0, it earns 0.2 more points a game. Each dot is one test: both bots play the same number of games, and the dot shows who came out ahead and by how much.</p>
+    <div class="row" role="group" aria-labelledby="games-label">
+      <span id="games-label">Games per test</span>
+      <button type="button" data-games="5">5</button>
+      <button type="button" data-games="20">20</button>
+      <button type="button" data-games="100">100</button>
+      <button type="button" data-games="500">500</button>
+      <button type="button" data-games="2000">2,000</button>
+    </div>
+    <div class="plot" id="noise-plot"></div>
+    <ul class="key">
+      <li><i style="background:var(--chart-2)"></i>Wrong: Bot A looks better</li>
+      <li><i style="background:var(--chart-1)"></i>Right: Bot B looks better</li>
+    </ul>
+    <p class="explain" id="noise-text" aria-live="polite"></p>
+    <div class="row"><button type="button" id="noise-again">Run 100 new tests</button></div>
+  </section>
+  <p class="caption">Made-up bots that show the problem. Not our results.</p>
+  <details>
+    <summary>Text version</summary>
+    <p>If one bot really earns 0.2 more points a game, how often does the worse bot still come out ahead in a test?</p>
+    <ul>
+      <li>After 5 games each: 39% of the time.</li>
+      <li>After 20 games: 34%.</li>
+      <li>After 100 games: 20%.</li>
+      <li>After 500 games: 3%.</li>
+      <li>After 2,000 games: almost never.</li>
+    </ul>
+  </details>
+
+  <h2>What we entered</h2>
+  <p>The final bot was a mix. The rules decided which hands to play, the network could adjust how to play them, and a teammate's expected-value engine took over once the first shared cards were dealt. For the last 30 hands of a game the rules and network played the whole hand, because my rules tracked the standings, and by then protecting a position can matter more than winning chips.</p>
+  <p>We also wrote a solver for the last betting round, a program that calculates the best play instead of following rules. It was based on published poker research. It made no measurable difference, so the final bot never uses it.</p>
+  <!-- TO ADD: where we finished, and one thing you remember from the live replay. -->
+
+  <h2>What I'd do differently</h2>
+  <p>I'd build the testing setup first. Poker is noisy enough that a worse bot can win for hours, and we wrote a lot of clever code before we could tell whether it helped. The most useful thing I did all weekend was split five games into two piles and look at the smaller one.</p>
+</article>
+
+<footer class="site-footer"><div class="wrap">© 2026 Divyansh Bhutra</div></footer>
+<script src="noise.js?v=1"></script>
+</body>
+</html>
