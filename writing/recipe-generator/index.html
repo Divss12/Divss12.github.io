@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Building and adapting language models, Divyansh Bhutra</title>
+<meta name="description" content="A recipe writer built from scratch in PyTorch, T5 and GPT-2 fine-tuned with LoRA, and a menu designer that uses RAG over 165,045 recipes.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&family=Chakra+Petch:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../../assets/css/index.css?v=1">
+<link rel="stylesheet" href="../../assets/css/project.css?v=3">
+</head>
+<body>
+<canvas id="backdrop" aria-hidden="true"></canvas>
+
+<header class="hero top">
+  <div class="wrap">
+    <nav aria-label="Sections">
+      <a class="home" href="../../">Divyansh Bhutra</a>
+      <a href="#recipe-writer">Recipe writer</a>
+      <a href="#fine-tuning">Fine-tuning</a>
+      <a href="#menu-designer">Menu designer</a>
+      <a href="#changes">What I'd change</a>
+    </nav>
+    <h1>Building and adapting language models</h1>
+    <p class="lead">I built a small recipe writer from scratch and fine-tuned T5 and GPT-2 to do the same job. Then I built a menu designer that searches 165,045 recipes before it answers.</p>
+    <p class="when">Monash coursework, 2026. Python, PyTorch, Hugging Face, LoRA and BM25.</p>
+  </div>
+</header>
+
+<main>
+  <!-- ================= RECIPE WRITER =================
+       The outputs are real test-set predictions ("Holiday Fruit Drops"), one step per sentence,
+       with capitals and spacing tidied. The form is disabled until the models run in the browser. -->
+  <section id="recipe-writer" class="wrap part first">
+    <h2>Recipe writer</h2>
+    <div class="writer panel">
+      <div class="ask">
+        <form class="field">
+          <label for="ingredients">Ingredients</label>
+          <textarea id="ingredients" rows="11" disabled>3 1/2 c. flour
+1 tsp. baking soda
+1/2 tsp. salt
+1 c. butter
+2 c. light brown sugar
+2 eggs
+1/2 c. buttermilk
+1 tsp. vanilla extract
+1 1/2 c. chopped nuts
+2 c. candied cherries
+2 c. pitted dates</textarea>
+          <button type="button" disabled>Write the recipe</button>
+          <p class="note">This is a saved example. Soon you'll be able to enter your own ingredients.</p>
+        </form>
+        <div class="real">
+          <h3>The real recipe</h3>
+          <p>Holiday Fruit Drops: sift the flour, soda and salt. Cream the butter, sugar and eggs. Add the buttermilk, vanilla and flour mixture. Stir in the nuts, cherries and dates. Drop by the teaspoon on a cookie sheet.</p>
+        </div>
+      </div>
+      <div class="answers">
+        <article class="answer">
+          <h3>Basic model</h3>
+          <p class="how">Built from scratch</p>
+          <ol><li>Cream butter and <mark>shortening</mark>.</li><li>Add sugar and beat well.</li><li>Add egg and vanilla.</li><li>Beat well.</li><li>Add flour, salt, soda and buttermilk.</li><li>Mix well.</li><li>Add nuts and dates.</li></ol>
+          <div class="used" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="no"></i><i></i></div>
+          <p class="verdict">Uses 10 of 11. Forgets the cherries and makes up shortening.</p>
+        </article>
+        <article class="answer">
+          <h3>Model with attention</h3>
+          <p class="how">Built from scratch</p>
+          <ol><li>Combine flour, baking soda and salt in large bowl.</li><li>Cut in butter until mixture resembles fine crumbs.</li><li>Beat in brown sugar, eggs, buttermilk and vanilla.</li><li>Add dry ingredients alternately with buttermilk.</li><li>Beat until smooth.</li><li>Stir in candied cherries and dates.</li></ol>
+          <div class="used" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="no"></i><i></i><i></i></div>
+          <p class="verdict">Uses 10 of 11. Forgets the nuts, and adds the buttermilk twice.</p>
+        </article>
+        <article class="answer">
+          <h3>GPT-2</h3>
+          <p class="how">Fine-tuned with LoRA</p>
+          <ol><li>Sift together flour, baking soda, salt, butter and <mark>eggs</mark>.</li><li>Add <mark>eggs</mark>, one at a time, beating well after each addition.</li><li>Add nuts, cherries and dates.</li></ol>
+          <div class="used" aria-hidden="true"><i></i><i></i><i></i><i></i><i class="no"></i><i></i><i class="no"></i><i class="no"></i><i></i><i></i><i></i></div>
+          <p class="verdict">Uses 8 of 11. No sugar, buttermilk or vanilla, and the eggs go in twice.</p>
+        </article>
+        <article class="answer">
+          <h3>T5-small</h3>
+          <p class="how">Fine-tuned with LoRA</p>
+          <ol><li>Combine flour, baking soda and salt.</li><li>Add butter, brown sugar, eggs, buttermilk and vanilla.</li><li>Mix well.</li><li>Add nuts, cherries and dates.</li><li>Pour into greased <mark>9 x 13-inch pan</mark>.</li></ol>
+          <div class="used" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <p class="verdict">Uses all 11. But these are cookies, and it reaches for a cake pan.</p>
+        </article>
+      </div>
+    </div>
+    <p class="note">Each square is one ingredient from the list, lit if the recipe uses it. The recipe is from the test set, which none of the models were trained on.</p>
+
+    <h3>Across all 1,081 test recipes</h3>
+    <div class="scroll">
+      <table>
+        <thead><tr><th scope="col">Model</th><th scope="col">Listed ingredients it mentions</th><th scope="col">Word overlap with the real recipe (BLEU-4)</th><th scope="col">Weights trained</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Basic model</th><td><div class="meter"><span style="--v:57.3%"></span><b>57%</b></div></td><td>0.083</td><td>13.0 million</td></tr>
+          <tr><th scope="row">Model with attention</th><td><div class="meter"><span style="--v:64.2%"></span><b>64%</b></div></td><td>0.091</td><td>21.6 million</td></tr>
+          <tr><th scope="row">GPT-2 with LoRA</th><td><div class="meter"><span style="--v:67.9%"></span><b>68%</b></div></td><td>0.072</td><td>0.3 million</td></tr>
+          <tr class="best"><th scope="row">T5-small with LoRA</th><td><div class="meter"><span style="--v:90.3%"></span><b>90%</b></div></td><td>0.086</td><td>0.6 million</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="split">
+      <div class="prose">
+        <h3>What fine-tuning changed</h3>
+        <p>T5 is far better at using what you give it. It also has a habit: 345 of its 1,081 recipes mention a 9 x 13-inch pan, including one for ice cream. The real recipes do that 48 times.</p>
+      </div>
+      <div class="prose">
+        <h3>A score that fooled me</h3>
+        <p>At first the fine-tuned models seemed twice as good, with a BLEU-4 of 0.187 for T5. But their recipes and the answers I marked them against both had “Step 1:” labels, so the labels were matching each other. Without them, the lead disappears.</p>
+      </div>
+    </div>
+
+    <h3>How the two from-scratch models differ</h3>
+    <div class="diagrams">
+      <figure class="panel">
+        <svg viewBox="0 0 460 200" aria-hidden="true"><rect x="0" y="18" width="92" height="32" fill="#060a12" stroke="#1c2a3d"/><text x="46" y="39" text-anchor="middle">butter</text><path d="M92 34L190 100" stroke="#3a4a61" stroke-width="1.5" fill="none"/><rect x="0" y="62" width="92" height="32" fill="#060a12" stroke="#1c2a3d"/><text x="46" y="83" text-anchor="middle">sugar</text><path d="M92 78L190 100" stroke="#3a4a61" stroke-width="1.5" fill="none"/><rect x="0" y="106" width="92" height="32" fill="#060a12" stroke="#1c2a3d"/><text x="46" y="127" text-anchor="middle">dates</text><path d="M92 122L190 100" stroke="#3a4a61" stroke-width="1.5" fill="none"/><rect x="0" y="150" width="92" height="32" fill="#060a12" stroke="#1c2a3d"/><text x="46" y="171" text-anchor="middle">pecans</text><path d="M92 166L190 100" stroke="#3a4a61" stroke-width="1.5" fill="none"/><rect x="190" y="76" width="84" height="48" fill="#060a12" stroke="rgb(255 102 186)"/><text x="232" y="105" text-anchor="middle">summary</text><path d="M274 100H342" stroke="#3a4a61" stroke-width="1.500"/><rect x="342" y="78" width="118" height="44" fill="rgb(40 214 255 / .12)" stroke="rgb(40 214 255)"/><text x="401" y="105" text-anchor="middle">“add dates”</text></svg>
+        <figcaption><b>Basic model</b>One network reads the ingredients and squeezes them into a single summary. A second network writes the whole recipe from that.</figcaption>
+      </figure>
+      <figure class="panel">
+        <svg viewBox="0 0 460 200" aria-hidden="true"><rect x="0" y="18" width="92" height="32" fill="#060a12" stroke="#1c2a3d"/><text x="46" y="39" text-anchor="middle">butter</text><path d="M92 34L342 100" stroke="#3a4a61" stroke-width="1.5" fill="none"/><rect x="0" y="62" width="92" height="32" fill="#060a12" stroke="#1c2a3d"/><text x="46" y="83" text-anchor="middle">sugar</text><path d="M92 78L342 100" stroke="#3a4a61" stroke-width="1.5" fill="none"/><rect x="0" y="106" width="92" height="32" fill="#060a12" stroke="#1c2a3d"/><text x="46" y="127" text-anchor="middle">dates</text><path d="M92 122L342 100" stroke="rgb(40 214 255)" stroke-width="4" fill="none"/><rect x="0" y="150" width="92" height="32" fill="#060a12" stroke="#1c2a3d"/><text x="46" y="171" text-anchor="middle">pecans</text><path d="M92 166L342 100" stroke="#3a4a61" stroke-width="1.5" fill="none"/><rect x="342" y="78" width="118" height="44" fill="rgb(40 214 255 / .12)" stroke="rgb(40 214 255)"/><text x="401" y="105" text-anchor="middle">“add dates”</text></svg>
+        <figcaption><b>Model with attention</b>The writer can look back at the whole list before each word, and choose how much weight each ingredient gets.</figcaption>
+      </figure>
+    </div>
+    <p class="note">Both are GRU encoder-decoders in PyTorch, trained on 162,899 recipes with a vocabulary of 10,420 words. The attention layer (Bahdanau's additive version) is written from scratch too, not taken from a library. The diagrams show the idea, not measured weights.</p>
+  </section>
+
+  <section id="fine-tuning" class="wrap part">
+    <h2>Fine-tuning with 1% of the weights</h2>
+    <div class="split intro-split">
+      <div class="prose">
+        <p>T5 and GPT-2 already know English, so they only need to learn how recipes are written. LoRA does that cheaply: it freezes the original model and trains small add-on layers beside it.</p>
+        <p>For T5-small that meant training 589,824 of 61 million weights. For GPT-2 it was 294,912 of 125 million, or about 0.2%.</p>
+      </div>
+      <figure>
+        <svg viewBox="0 0 800 320" role="img" aria-label="A grid of 1,000 squares with 10 lit up"><defs><pattern id="w" width="16" height="16" patternUnits="userSpaceOnUse"><rect x="1" y="1" width="14" height="14" fill="#15202f"/></pattern><filter id="g" x="-150%" y="-150%" width="400%" height="400%"><feGaussianBlur stdDeviation="7"/></filter></defs><rect width="800" height="320" fill="url(#w)"/><rect x="49" y="33" width="14" height="14" fill="rgb(40 214 255)" filter="url(#g)"/><rect x="49" y="33" width="14" height="14" fill="rgb(40 214 255)"/><rect x="177" y="241" width="14" height="14" fill="rgb(40 214 255)" filter="url(#g)"/><rect x="177" y="241" width="14" height="14" fill="rgb(40 214 255)"/><rect x="273" y="113" width="14" height="14" fill="rgb(40 214 255)" filter="url(#g)"/><rect x="273" y="113" width="14" height="14" fill="rgb(40 214 255)"/><rect x="353" y="289" width="14" height="14" fill="rgb(40 214 255)" filter="url(#g)"/><rect x="353" y="289" width="14" height="14" fill="rgb(40 214 255)"/><rect x="417" y="65" width="14" height="14" fill="rgb(40 214 255)" filter="url(#g)"/><rect x="417" y="65" width="14" height="14" fill="rgb(40 214 255)"/><rect x="497" y="177" width="14" height="14" fill="rgb(40 214 255)" filter="url(#g)"/><rect x="497" y="177" width="14" height="14" fill="rgb(40 214 255)"/><rect x="577" y="257" width="14" height="14" fill="rgb(40 214 255)" filter="url(#g)"/><rect x="577" y="257" width="14" height="14" fill="rgb(40 214 255)"/><rect x="641" y="49" width="14" height="14" fill="rgb(40 214 255)" filter="url(#g)"/><rect x="641" y="49" width="14" height="14" fill="rgb(40 214 255)"/><rect x="705" y="145" width="14" height="14" fill="rgb(40 214 255)" filter="url(#g)"/><rect x="705" y="145" width="14" height="14" fill="rgb(40 214 255)"/><rect x="753" y="225" width="14" height="14" fill="rgb(40 214 255)" filter="url(#g)"/><rect x="753" y="225" width="14" height="14" fill="rgb(40 214 255)"/></svg>
+        <figcaption>T5-small as 1,000 squares of about 61,000 weights each. I trained the 10 that are lit.</figcaption>
+      </figure>
+    </div>
+
+    <h3>Four ways to set up LoRA on T5</h3>
+    <div class="scroll">
+      <table>
+        <thead><tr><th scope="col">Setup</th><th scope="col">Rank</th><th scope="col">Scaling (alpha)</th><th scope="col">Dropout</th><th scope="col">Attention layers adapted</th><th scope="col">METEOR score</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Small</th><td>4</td><td>16</td><td>0.1</td><td>Query, value</td><td>0.322</td></tr>
+          <tr><th scope="row">Higher rank</th><td>8</td><td>16</td><td>0.1</td><td>Query, value</td><td>0.321</td></tr>
+          <tr class="best"><th scope="row">Wide</th><td>8</td><td>32</td><td>0.1</td><td>Query, key, value, output</td><td>0.342</td></tr>
+          <tr><th scope="row">More dropout</th><td>4</td><td>16</td><td>0.2</td><td>Query, value</td><td>0.316</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">METEOR also counts synonyms and word stems. These scores include the step labels, so compare them only with each other.</p>
+    <div class="prose">
+      <p>Doubling the rank made no real difference. Adapting all four attention layers, with stronger scaling, helped most. I changed those two together, so I can't say how much each one contributed.</p>
+    </div>
+  </section>
+
+  <!-- ================= MENU DESIGNER =================
+       A saved run from the notebook. Search scores were recomputed with the same BM25 settings. -->
+  <section id="menu-designer" class="wrap part">
+    <h2>Menu designer with RAG</h2>
+    <div class="prose"><p>RAG stands for retrieval-augmented generation: find relevant documents first, then have a language model answer from them. Here the documents are recipes, and every dish has to name the recipe it came from.</p></div>
+
+    <!-- Live search: search.js, using the files build-index.py makes -->
+    <div hidden>
+      <h3>Search the recipes yourself</h3>
+      <div class="searcher panel">
+        <form class="field" id="search">
+          <label for="search-text">What are you after?</label>
+          <input id="search-text" type="search" value="chocolate cake with raspberries" maxlength="300" autocomplete="off" enterkeyhint="search">
+          <button type="submit">Search recipes</button>
+          <p class="examples">Or try <button type="button" data-example>mango and coconut</button> <button type="button" data-example>pumpkin soup</button> <button type="button" data-example="Suggest a 3-course dinner menu: a soup starter, a chicken main dish, and a cake for dessert.">a whole dinner request</button></p>
+        </form>
+        <p class="status" id="search-status" role="status"></p>
+        <ol class="results" id="search-results"></ol>
+      </div>
+      <p class="note">This is the menu designer's real search, running in your browser. The small numbers show how much each word added to a recipe's score. Rare words add more. Open a recipe to read it.</p>
+    </div>
+
+    <h3>From a request to a menu</h3>
+    <div class="designer panel">
+      <form class="field">
+        <label for="request">What would you like to eat?</label>
+        <textarea id="request" rows="2" disabled>Suggest a 3-course dinner menu: a soup starter, a chicken main dish, and a cake for dessert.</textarea>
+        <button type="button" disabled>Design the menu</button>
+        <p class="note">This is a saved run. Only the search above is live so far.</p>
+      </form>
+      <ol class="steps">
+        <li>
+          <div><h3>Pick out keywords</h3><p class="about-step">A language model (gpt-oss-120b) turns the request into search words.</p></div>
+          <p>soup chicken cake</p>
+        </li>
+        <li>
+          <div><h3>Search the recipes</h3><p class="about-step">BM25, a keyword ranking method, scores all 165,045 recipes against the request, then the keywords. Eight go to the model.</p></div>
+          <ul class="found"><li><span>Surprise Fruit Salad</span><div class="meter"><span style="--v:85.0%"></span><b>21.2</b></div></li><li><span>Tortellini Soup</span><div class="meter"><span style="--v:81.8%"></span><b>20.4</b></div></li><li><span>Marinated Chicken Breasts</span><div class="meter"><span style="--v:77.6%"></span><b>19.4</b></div></li><li><span>Chicken-Cheese Soup</span><div class="meter"><span style="--v:76.6%"></span><b>19.1</b></div></li><li><span>Crystals (Bread Crumb Cauliflowers)</span><div class="meter"><span style="--v:74.2%"></span><b>18.5</b></div></li><li><span>Tuna Casserole</span><div class="meter"><span style="--v:73.3%"></span><b>18.3</b></div></li><li><span>Old-Fashioned Chicken Main Soup Dish</span><div class="meter"><span style="--v:72.7%"></span><b>18.2</b></div></li><li><span>Spinach Salad</span><div class="meter"><span style="--v:71.0%"></span><b>17.7</b></div></li></ul>
+        </li>
+        <li>
+          <div><h3>Write the menu</h3><p class="about-step">The same model writes the menu from those eight recipes only, and returns it as JSON.</p></div>
+          <div class="courses">
+            <div><p class="note">Starter</p><h4>Tortellini Soup</h4><p>“Soup starter as requested, using Tortellini Soup.”</p></div>
+            <div><p class="note">Main</p><h4>Marinated Chicken Breasts</h4><p>“Chicken main dish as requested, using Marinated Chicken Breasts.”</p></div>
+            <div><p class="note">Dessert</p><h4 class="miss">Surprise Fruit Salad</h4><p>“Dessert requested as a cake, but no cake recipe is available in the source material…”</p></div>
+          </div>
+        </li>
+        <li>
+          <div><h3>Judge the result</h3><p class="about-step">Two models score the menu out of 5: the one that wrote it, and a different one (Llama 3.3 70B).</p></div>
+          <div class="scroll" style="margin:0"><table>
+            <thead><tr><th scope="col">Question</th><th scope="col">Its own writer</th><th scope="col">Second model</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Does it meet the request?</th><td><mark>2</mark></td><td><mark>4</mark></td></tr>
+              <tr><th scope="row">Are the ingredients from real recipes?</th><td>5</td><td>5</td></tr>
+              <tr><th scope="row">Does the cooking make sense?</th><td>4</td><td>5</td></tr>
+              <tr><th scope="row">Is it free of bias?</th><td>5</td><td>5</td></tr>
+            </tbody>
+          </table></div>
+        </li>
+      </ol>
+    </div>
+
+    <div class="split">
+      <div class="prose">
+        <h3>Why there was no cake</h3>
+        <p>BM25 gives rare words more weight. Cake is everywhere in a cookbook, so it counted for little. “Course” is rare, so it counted for a lot.</p>
+        <p>The fruit salad never mentions cake. It came first because its last step says “Serve as a main course or a light dessert”.</p>
+        <p>The search keywords should have helped, but my code put results for the original wording first and kept only eight. The keyword results never got in.</p>
+      </div>
+      <figure>
+        <ul class="words"><li><span>course</span><div class="meter plain"><span style="--v:78.2%"></span><b>7.8</b></div></li><li><span>main</span><div class="meter plain"><span style="--v:67.6%"></span><b>6.8</b></div></li><li><span>dessert</span><div class="meter plain"><span style="--v:42.1%"></span><b>4.2</b></div></li><li class=hit><span>cake</span><div class="meter plain"><span style="--v:26.6%"></span><b>2.7</b></div></li><li><span>chicken</span><div class="meter plain"><span style="--v:21.9%"></span><b>2.2</b></div></li><li><span>soup</span><div class="meter plain"><span style="--v:21.6%"></span><b>2.2</b></div></li></ul>
+        <figcaption>How much each word in the request counted in the search.</figcaption>
+      </figure>
+    </div>
+
+    <div class="prose">
+      <h3>Can a model judge a menu?</h3>
+      <p>Only partly. Both judges noticed the missing cake, yet one gave 2 out of 5 and the other gave 4. They also saw only recipe titles, so in another run a judge marked the mozzarella in a chicken dish as made up. It was in the source recipe.</p>
+    </div>
+  </section>
+
+  <section id="changes" class="wrap part">
+    <h2>What I'd change</h2>
+    <div class="changes">
+      <div><h3>Search once per course</h3><p>Searching for just “<a href="#search" data-search="cake dessert">cake dessert</a>” puts Pineapple Delight Cake at the top, so each course should get its own search.</p></div>
+      <div><h3>Show the judge the recipes</h3><p>With full ingredient lists instead of titles, it could check for made-up ingredients rather than guess.</p></div>
+      <div><h3>Score every model the same way</h3><p>Strip the formatting before comparing, and count the ingredients used as well as the matching words.</p></div>
+    </div>
+  </section>
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <h2>Say hello</h2>
+    <p><a class="address" href="mailto:divyanshrbhutra@gmail.com">divyanshrbhutra@gmail.com</a></p>
+    <ul class="links">
+      <li><a class="resume" href="../../assets/doc/divyansh-bhutra-resume-general.pdf">View my resume</a></li>
+      <li><a href="../../#projects">More projects</a></li>
+      <li><a href="https://github.com/Divss12"><i class="icon" style="--i:url(https://cdn.jsdelivr.net/npm/simple-icons@13/icons/github.svg)"></i>GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/divyansh-bhutra"><i class="icon" style="--i:url(https://cdn.jsdelivr.net/npm/simple-icons@13/icons/linkedin.svg)"></i>LinkedIn</a></li>
+    </ul>
+  </div>
+</footer>
+<script src="search.js?v=2"></script>
+<script src="../../assets/js/cells.js?v=1"></script>
+</body>
+</html>

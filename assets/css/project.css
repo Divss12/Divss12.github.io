@@ -1,0 +1,174 @@
+/* Project pages that share the home page's look. Load after index.css, which holds the
+   colours, fonts, menu, buttons and footer. Only the pieces a project page adds live here. */
+:root {
+  --pattern: .12;          /* calmer moving cells, since these pages are for reading */
+  --well: #060a12;         /* inputs and chart tracks, a step darker than a card */
+}
+
+.top { padding: 20px 0 190px; }
+.top .wrap { z-index: 2; }
+.top nav { justify-content: flex-start; }
+.top nav .home { margin-right: auto; font-weight: 700; }
+.top h1 { margin-top: 64px; max-width: 15em; font-size: clamp(2.3rem, 5.4vw, 4.25rem); line-height: 1.02; text-wrap: balance; }
+.top .lead { margin-top: 20px; max-width: 38em; font-size: 1.25rem; line-height: 1.5; }
+.top .when { margin-top: 14px; }
+
+.part { padding-bottom: 104px; scroll-margin-top: 28px; }
+.part h2 { color: rgb(var(--accent)); text-wrap: balance; }
+.part > h3, .part > div > h3, .prose h3 { margin-top: 48px; font-size: 1.4rem; }
+.part p { text-wrap: pretty; }
+.first { margin-top: -140px; }
+.prose { max-width: 41em; }
+.prose p { margin-top: 12px; }
+.note { color: var(--muted); font-size: .9375rem; }
+.part > .note { margin-top: 12px; max-width: 46em; }
+.part mark { background: none; color: rgb(var(--accent)); font-weight: 600; }
+
+/* Cards use the same surface as the project cards on the home page */
+.panel { background: linear-gradient(180deg, var(--card), var(--card-2)); box-shadow: 0 0 0 1px var(--line); }
+.panel h3, .panel h4 { margin: 0; font: 700 1.15rem/1.2 var(--display); }
+
+/* Form controls */
+.field label { display: block; font: 700 1.15rem/1.2 var(--display); }
+.field textarea { display: block; width: 100%; margin: 12px 0 14px; padding: 12px 14px; resize: none; border: 0; border-radius: 0; background: var(--well); box-shadow: inset 0 0 0 1px var(--line); color: var(--text); font: inherit; line-height: 1.55; opacity: 1; -webkit-text-fill-color: currentColor; }
+.field button { padding: 11px 22px; border: 0; border-radius: 0; background: rgb(var(--neon)); color: var(--on-neon); font: 600 1.0625rem/1.2 var(--display); cursor: pointer; }
+.field button:disabled { background: none; box-shadow: inset 0 0 0 1px var(--line); color: var(--muted); cursor: not-allowed; }
+.field .note { margin-top: 12px; }
+
+/* Recipe writer: ingredients on the left, one answer per model on the right */
+.writer { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr); margin-top: 24px; }
+.writer .ask { padding: 24px; }
+.writer .real { margin-top: 28px; padding-top: 22px; border-top: 1px solid var(--line); }
+.writer .real p { margin-top: 8px; color: var(--muted); font-size: 1rem; }
+.answers { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--line); border-left: 1px solid var(--line); }
+.answer { display: flex; flex-direction: column; padding: 24px; background: var(--card); }
+.answer .how { margin-top: 3px; color: var(--muted); font-size: .9375rem; }
+.answer ol { margin: 14px 0 18px; padding-left: 1.35em; font-size: 1rem; }
+.answer li + li { margin-top: 3px; }
+.answer li::marker { color: var(--muted); }
+.answer .verdict { margin-top: 10px; font-size: 1rem; line-height: 1.4; }
+
+/* One square per listed ingredient, lit when the recipe uses it */
+.used { display: flex; gap: 4px; margin-top: auto; }
+.used i { width: 18px; height: 18px; background: rgb(var(--neon)); box-shadow: 0 0 10px rgb(var(--neon) / .35); }
+.used i.no { background: none; box-shadow: inset 0 0 0 1px #3a4a61; }
+
+/* Tables */
+.scroll { overflow-x: auto; margin-top: 20px; }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+th, td { padding: 12px 20px 12px 0; text-align: left; vertical-align: middle; border-bottom: 1px solid var(--line); }
+thead th { color: var(--muted); font-weight: 500; font-size: .9375rem; vertical-align: bottom; }
+tbody th { font-weight: 700; }
+tr.best th, tr.best td { color: rgb(var(--neon)); }
+.meter { display: flex; align-items: center; gap: 12px; min-width: 190px; }
+.meter span { flex: 1; height: 12px; background: var(--well); box-shadow: inset 0 0 0 1px var(--line); }
+.meter span::before { content: ""; display: block; height: 100%; width: var(--v); background: rgb(var(--neon)); }
+.meter.plain span::before { background: #6f819a; }
+.meter b { width: 3em; font-weight: 600; }
+
+/* Two columns: words beside a picture or table */
+.split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 32px clamp(32px, 5vw, 72px); align-items: start; margin-top: 52px; }
+.split.intro-split { margin-top: 20px; }
+.split .prose > :first-child { margin-top: 0; }
+figure { margin: 0; }
+figure svg { display: block; width: 100%; height: auto; }
+figcaption { margin-top: 12px; color: var(--muted); font-size: .9375rem; }
+
+.diagrams { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 24px; }
+.diagrams figure { padding: 22px 24px 20px; }
+.diagrams figcaption { color: var(--text); font-size: 1rem; }
+.diagrams figcaption b { display: block; margin-bottom: 2px; font: 700 1.15rem/1.3 var(--display); }
+.diagrams text { fill: var(--text); font: 500 14px var(--body); }
+.diagrams .dim { fill: var(--muted); }
+
+/* Menu designer: four steps in the order they run */
+.designer { margin-top: 24px; }
+.designer > .field { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 20px; align-items: end; padding: 24px; }
+.designer > .field label, .designer > .field .note { grid-column: 1 / -1; }
+.designer > .field textarea { margin-bottom: 0; }
+.steps { margin: 0; padding: 0; list-style: none; counter-reset: step; }
+.steps > li { counter-increment: step; display: grid; grid-template-columns: 15.5em minmax(0, 1fr); gap: 16px 40px; padding: 26px 24px; border-top: 1px solid var(--line); }
+.steps h3::before { content: counter(step) ". "; color: rgb(var(--accent)); }
+.steps .about-step { margin-top: 8px; color: var(--muted); font-size: 1rem; }
+.found { display: grid; gap: 7px; }
+.found li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: center; font-size: 1rem; }
+.found .meter { min-width: 0; }
+.courses { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.courses .note { margin-top: 2px; }
+.courses h4 + p { margin-top: 6px; font-size: 1rem; }
+.courses .miss { color: rgb(var(--accent)); }
+.steps table { margin-top: -12px; }
+.steps td, .steps thead th { text-align: left; }
+
+/* Live recipe search */
+.searcher { margin-top: 24px; }
+.field input { width: 100%; margin: 0; padding: 12px 14px; border: 0; border-radius: 0; appearance: none; background: var(--well); box-shadow: inset 0 0 0 1px #3a4a61; color: var(--text); font: inherit; }
+.field input:focus-visible { outline: 2px solid rgb(var(--neon)); outline-offset: 0; }
+.field button[type="submit"]:hover { background: color-mix(in srgb, rgb(var(--neon)), #fff 25%); }
+.field button[aria-busy="true"] { opacity: .7; }
+.searcher .field { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px 14px; padding: 24px 24px 18px; scroll-margin-top: 90px; }
+.searcher label, .searcher .examples { grid-column: 1 / -1; }
+.examples { display: flex; flex-wrap: wrap; gap: 4px 18px; align-items: baseline; color: var(--muted); font-size: 1rem; }
+.field .examples button { padding: 4px 0; background: none; color: rgb(var(--accent)); font: inherit; text-decoration: underline; text-underline-offset: .25em; }
+.field .examples button:hover { color: var(--text); }
+.searcher .status { padding: 0 24px 18px; min-height: 2.6em; }
+.results { margin: 0; padding: 0; list-style: none; }
+.results > li { border-top: 1px solid var(--line); }
+.results summary { display: grid; grid-template-columns: 1em minmax(0, 1fr) minmax(0, 1fr); gap: 2px 12px; align-items: center; padding: 12px 24px; cursor: pointer; list-style: none; }
+.results summary::-webkit-details-marker { display: none; }
+.results summary::before { content: ""; width: 8px; height: 8px; border: solid var(--muted); border-width: 0 2px 2px 0; rotate: -45deg; transition: rotate .2s; }
+.results [open] summary::before { rotate: 45deg; }
+.results summary:hover { background: rgb(var(--neon) / .06); }
+.results summary:focus-visible { outline-offset: -3px; }
+.results .title { font-weight: 600; overflow-wrap: anywhere; }
+.results .meter { min-width: 0; }
+.results .why { grid-column: 2 / -1; color: var(--muted); font-size: .9375rem; }
+.recipe { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 16px 32px; padding: 6px 24px 24px 48px; overflow-wrap: anywhere; }
+.recipe ul, .recipe ol { margin: 0; padding-left: 1.3em; }
+.recipe ul { list-style: square; }
+.recipe li::marker { color: rgb(var(--accent)); }
+.recipe li + li { margin-top: 3px; }
+.changes a { color: inherit; text-underline-offset: .25em; }
+
+/* What each word was worth in the search */
+.words { display: grid; gap: 9px; }
+.words li { display: grid; grid-template-columns: 5.5em minmax(0, 1fr); align-items: center; }
+.words .hit { color: rgb(var(--accent)); }
+.words .hit .meter span::before { background: rgb(var(--accent)); }
+.words .hit .meter.plain span::before { background: rgb(var(--accent)); }
+
+.changes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 40px; margin-top: 24px; }
+.changes h3 { font-size: 1.2rem; }
+.changes p { margin-top: 8px; }
+
+@media (max-width: 1080px) {
+  .writer { grid-template-columns: 1fr; }
+  .answers { border-left: 0; border-top: 1px solid var(--line); }
+  .steps > li { grid-template-columns: 1fr; }
+  .steps table { margin-top: 0; }
+}
+@media (max-width: 860px) {
+  .split, .changes, .diagrams { grid-template-columns: 1fr; }
+  .top nav .home { flex-basis: 100%; }
+}
+@media (max-width: 700px) {
+  .top h1 { margin-top: 36px; }
+  .top .lead { font-size: 1.125rem; }
+  .part { padding-bottom: 76px; }
+  .answers, .courses { grid-template-columns: 1fr; }
+  .writer .ask, .answer, .designer > .field, .steps > li { padding-left: 18px; padding-right: 18px; }
+  .designer > .field { grid-template-columns: 1fr; gap: 14px; }
+  .designer > .field .note { margin-top: 0; }
+  .designer > .field button { justify-self: start; }
+  .found li { grid-template-columns: 1fr; gap: 3px; }
+  .searcher .field { grid-template-columns: 1fr; padding: 18px 18px 14px; }
+  .searcher .field button[type="submit"] { justify-self: start; }
+  .searcher .status { padding: 0 18px 16px; }
+  .results summary { grid-template-columns: 1em minmax(0, 1fr); padding: 12px 18px; }
+  .results .meter { grid-column: 2; }
+  .recipe { grid-template-columns: 1fr; padding: 6px 18px 20px 42px; }
+  th, td { padding-right: 14px; }
+  .meter { min-width: 130px; }
+  .part > .scroll table { min-width: 640px; }   /* scrolls sideways */
+  #request { min-height: 7.2em; }
+}

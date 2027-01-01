@@ -3,27 +3,67 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI Dungeons and Dragons · Divyansh Bhutra</title>
-<meta name="description" content="A Dungeons and Dragons game master with generated character art, running on open-source models on your own computer. 1st place, SCSE TechFest 2024.">
+<title>1st Place SCSE Techfest Hackathon, Divyansh Bhutra</title>
+<meta name="description" content="A three-day exploration of local AI from early 2024: several open-source models on our own hardware, working together as one live game. 1st place, SCSE TechFest 2024.">
 <link rel="stylesheet" href="../../assets/css/site.css?v=3">
+<style>
+  .system { margin: 28px 0; }
+  .system svg { display: block; width: 100%; max-width: 480px; height: auto; margin: 0 auto; }
+  .system text { fill: var(--text); font-size: 15px; text-anchor: middle; }
+  .system .name { font-weight: 700; font-size: 17px; }
+  .system .soft { fill: var(--muted); }
+  .system rect { fill: var(--surface); stroke: var(--line); stroke-width: 1.5; }
+  .system .machine { fill: none; stroke: var(--accent); stroke-width: 2; }
+  .system path { fill: none; stroke: var(--muted); stroke-width: 2; }
+  .system marker path { fill: var(--muted); stroke: none; }
+  .system figcaption { margin-top: 12px; color: var(--muted); font-size: .9rem; text-align: center; }
+</style>
 </head>
 <body>
 <header class="site-header"><div class="wrap"><a class="brand" href="../../">Divyansh Bhutra</a><nav class="nav"><a href="../../#projects">Projects</a><a href="../../#writing">Write-ups</a><a href="../../#contact">Contact</a></nav></div></header>
 
 <article class="post">
   <a class="back" href="../../#writing">← All write-ups</a>
-  <h1>AI Dungeons and Dragons: a game master that runs on your own computer</h1>
-  <p class="standfirst">1st place, SCSE TechFest 2024 hackathon (NTU), February 2024.</p>
-  <div class="meta">Hackathon · 3 days · Team of 4 · Llama 2, LangChain, Ollama, Stable Diffusion, ComfyUI</div>
+  <h1>1st Place SCSE Techfest Hackathon: one live game from local, open-source models</h1>
+  <p class="standfirst">A three-day exploration of what AI could do on our own computers, without a cloud service. NTU, February 2024.</p>
+  <div class="meta">Team of 4. Llama 2, Ollama, LangChain, Stable Diffusion, ComfyUI and SillyTavern.</div>
 
-  <div class="figure-placeholder"><strong>Picture</strong>A character portrait and a generated background, side by side.</div>
+  <figure class="system">
+    <svg viewBox="0 0 440 500" role="img" aria-labelledby="system-title">
+      <title id="system-title">Your message goes to Llama 2, which plays the game master. Its reply goes to a sentiment model, which picks the mood, and alongside it Stable Diffusion draws portraits and scenes. SillyTavern shows the result as one game. Everything runs on our own computers.</title>
+      <defs><marker id="tip" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z"/></marker></defs>
+      <rect x="130" y="2" width="180" height="44" rx="8"/><text x="220" y="30" class="name">You type a move</text>
+      <rect class="machine" x="6" y="78" width="428" height="416" rx="12"/><text x="24" y="106" class="soft" style="text-anchor: start">Our own computers</text>
+      <rect x="100" y="124" width="240" height="68" rx="8"/><text x="220" y="153" class="name">Llama 2, through Ollama</text><text x="220" y="176" class="soft">plays the game master</text>
+      <rect x="24" y="258" width="186" height="68" rx="8"/><text x="117" y="287" class="name">Sentiment model</text><text x="117" y="310" class="soft">reads the mood</text>
+      <rect x="230" y="258" width="186" height="68" rx="8"/><text x="323" y="287" class="name">Stable Diffusion</text><text x="323" y="310" class="soft">draws what you see</text>
+      <rect x="100" y="404" width="240" height="68" rx="8"/><text x="220" y="433" class="name">SillyTavern</text><text x="220" y="456" class="soft">shows it all as one game</text>
+      <g><path d="M220 46V120" marker-end="url(#tip)"/><path d="M180 192L124 254" marker-end="url(#tip)"/><path d="M260 192L316 254" marker-end="url(#tip)"/><path d="M124 326L180 400" marker-end="url(#tip)"/><path d="M316 326L260 400" marker-end="url(#tip)"/></g>
+    </svg>
+    <figcaption>Three kinds of model and one interface, with no cloud AI service.</figcaption>
+  </figure>
+
+  <h2>What this project was</h2>
+  <p>This was a technical exploration from early 2024, when running language and image models on your own machine was still new. I'm proud of it as engineering and as a hackathon win.</p>
+  <p>It isn't a product I endorse or would want to buy or sell. The generated images were there to test what local models could do together, not to stand in for anyone's creative work.</p>
 
   <h2>Why I built it</h2>
-  <p>In early 2024 most AI apps were thin layers on top of a cloud AI service. TechFest's theme was AI in everyday life, with a focus on AI-generated content, and I'm a lifelong gamer. So I asked a simple question: could a full Dungeons and Dragons session, with a storyteller and pictures, run entirely on open-source models on our own hardware?</p>
+  <p>In early 2024 most AI apps, and many hackathon entries, were thin layers on top of a cloud chatbot: send a prompt, show the reply. I wanted the hard part to be the engineering. So I asked a technical question: could several open-source models, running on our own hardware, work together as one live, interactive system?</p>
+  <p>TechFest's theme was AI in everyday life, with a focus on AI-generated content, and I'm a lifelong gamer. A Dungeons and Dragons session was a demanding test of that, with a storyteller and pictures.</p>
   <p>I signed up on my own and was placed in a team of four with people I hadn't met. I pitched the idea, did most of the build, and ran the demo.</p>
 
   <h2>What it does</h2>
-  <p>You play a Dungeons and Dragons adventure by typing what your character does. An AI game master describes what happens and voices the characters you meet. As the story moves, the game shows illustrated portraits of those characters and backgrounds of where you are. The portraits change expression to match the mood of what's being said.</p>
+  <p>You play by typing what your character does. A language model acts as the game master: it describes what happens and voices the characters you meet. Portraits and backgrounds follow the story, and a character's expression changes to match what's being said.</p>
+
+  <h2>How it works</h2>
+  <ul>
+    <li><strong>The language model:</strong> Meta's Llama 2 ran locally through Ollama, with LangChain in the pipeline. Prompts gave it the game master role, a personality for each character, the scene's context and hand-written example replies, so it stayed in character.</li>
+    <li><strong>The image models:</strong> Stable Diffusion models ran in ComfyUI, which the game called through its API.</li>
+    <li><strong>Keeping the images consistent:</strong> I kept each character's prompt and random seed fixed, and used LoRAs (small add-on models that steer the image model) to change only the expression.</li>
+    <li><strong>Passing work between models:</strong> A small sentiment model read each line of dialogue and picked the matching expression, so the language model's output decided what appeared on screen.</li>
+    <li><strong>The interface:</strong> I adapted SillyTavern, an open-source chat front end for role-play, to show text and images together.</li>
+  </ul>
+  <p>You can try that hand-off between models here:</p>
 
   <section class="interactive" id="mood-demo" hidden aria-labelledby="mood-title">
     <span class="label">Illustrative example</span>
@@ -49,26 +89,16 @@
     <p class="explain seed-note"></p>
   </section>
   <noscript><p class="noscript-fallback">Interactive version needs JavaScript. In short: each line of dialogue gets a sentiment score, and the game shows the portrait whose expression matches. Keeping the seed fixed keeps the face the same.</p></noscript>
-  <p class="caption">A re-creation of how the game chose expressions. The original ran a local sentiment model alongside Llama 2 and drew portraits with Stable Diffusion. This version uses a simple word list and a drawn stand-in face.</p>
-
-  <h2>How it works</h2>
-  <ul>
-    <li><strong>The storyteller:</strong> Meta's Llama 2, running locally through Ollama, with LangChain in the pipeline. Careful prompts gave it the game master role, a personality for each character, the scene's context, and hand-written example replies, so it stayed in character.</li>
-    <li><strong>The pictures:</strong> Stable Diffusion models in ComfyUI, called through its API, drew portraits and backgrounds.</li>
-    <li><strong>The same face, different moods:</strong> I kept each character's prompt and random seed fixed and used LoRAs (small add-on models that steer the image model) to change only the expression. The character stays recognisable while their mood changes.</li>
-    <li><strong>Choosing the mood:</strong> A small sentiment model read each line of dialogue and picked the matching portrait.</li>
-    <li><strong>The interface:</strong> SillyTavern, an open-source chat front end for role-play, which I adapted to show the generated images better.</li>
-  </ul>
-
-  <div class="figure-placeholder"><strong>Diagram</strong>Player text → Llama 2 game master → reply → sentiment model → portrait expression, with ComfyUI drawing scenes alongside.</div>
+  <p class="caption">A re-creation of how the game chose expressions. The original ran a local sentiment model alongside Llama 2. This version uses a simple word list and a face drawn in code, not an AI-generated image.</p>
 
   <h2>My part</h2>
-  <p>The idea, most of the build (prompt design and wiring the language model, the image pipeline and the interface together), and the pitch. Wiring is the real work here. The hard part of a 3-day hackathon is choosing parts that fit and getting them to work together reliably in front of judges.</p>
+  <p>The idea, most of the build, and the pitch. The build was mostly integration: designing the prompts, then connecting the language model, the image pipeline and the interface. The hard part of a three-day hackathon is choosing parts that fit and getting them to work together reliably in front of judges.</p>
 
   <h2>What I learned</h2>
   <ul>
-    <li>Fixing the seed and swapping LoRAs is a simple, dependable way to keep generated characters consistent.</li>
+    <li>Running everything locally meant no paid API calls and full control over every part of the system. That is what made it more than a wrapper.</li>
     <li>Example replies in a prompt do more to keep a model in character than long instructions do.</li>
+    <li>Fixing the seed and swapping LoRAs is a simple, dependable way to keep an image model's output consistent.</li>
     <li>A demo people can take part in beats a slide deck. Ours ended with the judges playing the game, telling us what to type.</li>
   </ul>
 
@@ -77,7 +107,7 @@
 
   <h2>Links</h2>
   <ul>
-    <li><a href="../../BlogAIDND/">Original blog post</a> (February 2024, with screenshots)</li>
+    <li><a href="../../BlogAIDND/">Original blog post</a> (February 2024, with screenshots and AI-generated images)</li>
     <li><a href="https://devpost.com/software/ai-d-d">DevPost listing</a></li>
     <li><a href="https://www.youtube.com/watch?v=dXJcjxrziuo">Demo video</a></li>
   </ul>

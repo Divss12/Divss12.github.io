@@ -12,6 +12,8 @@ Personal portfolio site. Plain HTML and CSS, no build step.
 - `writing/<name>/index.html`: one folder per write-up
 - `writing/_template.html`: copy this to start a new write-up
 - `embeddings/`: sentence embedding explorer. Runs a small model in the browser; the library loads from jsDelivr and the model from Hugging Face
+- `assets/css/project.css`: extra styles for project pages that share the home page's look, such as `writing/recipe-generator/`. Load it after `index.css`
+- `writing/recipe-generator/`: the language model project. `search.js` runs the live recipe search from the files in `index/`; to rebuild those, run `python3 build-index.py <folder with train.csv, dev.csv and test.csv>` there
 - `assets/css/site.css`: styles for the write-ups. The **design knobs** block at the top sets their colours, fonts, corners and widths
 - Older playable projects (`mazegenerator/`, `gameoflife/`, `fantasychess/`, `tictactoe/`, `spaceshooter/`) and old blog posts (`BlogAIDND/`, `BlogMDP/`, `BlogInternship/`) are kept at their old addresses so existing links still work
 
