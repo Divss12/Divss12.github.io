@@ -14,8 +14,10 @@ Personal portfolio site. Plain HTML and CSS, no build step.
 - `embeddings/`: sentence embedding explorer. Runs a small model in the browser; the library loads from jsDelivr and the model from Hugging Face
 - `assets/css/project.css`: extra styles for project pages that share the home page's look, such as `writing/recipe-generator/`. Load it after `index.css`
 - `writing/recipe-generator/`: the language model project. `search.js` runs the live recipe search from the files in `index/`; to rebuild those, run `python3 build-index.py <folder with train.csv, dev.csv and test.csv>` there
+- `tictactoe/`: tic-tac-toe with other boards, up to five players, online rooms and a computer player. `tictactoe.js` has the rules, `ai.js` the computer player, `boards.js` the boards, `game.js` the page and `online.js` the rooms, which use the copy of PeerJS in `fantasychess/`. In `tests/`, run `node --test tictactoe/tests/*.test.js` to check the rules and the computer player, `prove.js` to work out which boards are fair and `measure.js` for the other numbers on the page
+- `writing/poker-bot/`: the poker hackathon write-up. `noise.js` runs the simulation in it, and `writing/poker-bot-blog-draft.md` is the draft it came from
 - `assets/css/site.css`: styles for the write-ups. The **design knobs** block at the top sets their colours, fonts, corners and widths
-- Older playable projects (`mazegenerator/`, `gameoflife/`, `fantasychess/`, `tictactoe/`, `spaceshooter/`) and old blog posts (`BlogAIDND/`, `BlogMDP/`, `BlogInternship/`) are kept at their old addresses so existing links still work
+- Older playable projects (`mazegenerator/`, `gameoflife/`, `fantasychess/`, `spaceshooter/`) and old blog posts (`BlogAIDND/`, `BlogMDP/`, `BlogInternship/`) are kept at their old addresses so existing links still work
 
 ## Adding things
 
