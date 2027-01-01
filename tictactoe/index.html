@@ -1,25 +1,187 @@
 <!DOCTYPE html>
-<html lang="">
-
+<html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>p5.js example</title>
-  <style>
-    body {
-      padding: 0;
-      margin: 0;
-      overflow: hidden;
-    }
-  </style>
-  <script src="utils.js"></script>
-  <script src="tictactoe.js"></script>
-  <!-- <script src="../addons/p5.sound.js"></script> -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The tic-tac-toe I made up at school, Divyansh Bhutra</title>
+<meta name="description" content="Tic-tac-toe with bigger boards, odd shapes and up to five players. Play friends, here or online, or a computer player that uses minimax.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&family=Chakra+Petch:wght@500;600;700&family=Kalam:wght@400;700&display=swap">
+<link rel="stylesheet" href="../assets/css/index.css?v=1">
+<link rel="stylesheet" href="styles.css?v=1">
 </head>
-
 <body>
-  <main>
-  </main>
-</body>
+<canvas id="backdrop" aria-hidden="true"></canvas>
 
+<header class="hero top">
+  <div class="wrap">
+    <nav aria-label="Sections">
+      <a class="home" href="../">Divyansh Bhutra</a>
+      <a href="#play">Play</a>
+      <a href="#minimax">How it thinks</a>
+      <a href="#more-players">More players</a>
+      <a href="#fair">Which boards are fair</a>
+    </nav>
+    <h1>The tic-tac-toe I made up at school</h1>
+    <p class="lead">Bigger boards, odd shapes and up to five players. Past 3 by 3, you need four in a row.</p>
+  </div>
+</header>
+
+<main>
+  <section id="play" class="wrap play" aria-label="The game">
+    <div class="desk">
+    <div class="sheet" id="sheet">
+      <svg id="drawing" aria-hidden="true"></svg>
+      <p class="turn" id="turn"></p>
+      <div class="squares" id="squares" role="group" aria-label="Board"></div>
+      <p class="margin-note" id="note"></p>
+    </div>
+
+    <div class="under">
+      <div class="actions">
+        <button type="button" class="main" id="new-game">New game</button>
+        <button type="button" id="undo">Undo</button>
+        <button type="button" id="go-back" hidden>Back to the last game</button>
+        <label class="switch" id="working-label"><input type="checkbox" id="working"> Rate every square</label>
+      </div>
+      <div class="actions" id="edit-actions" hidden>
+        <button type="button" class="main" id="edit-done">Play this board</button>
+        <button type="button" id="edit-clear">Clear</button>
+        <button type="button" id="edit-cancel">Cancel</button>
+      </div>
+      <p class="key" id="key" hidden></p>
+    </div>
+    </div>
+
+    <div class="boards">
+      <h2>Board</h2>
+      <ul class="tiles" id="tiles"></ul>
+    </div>
+
+    <div class="options">
+      <div class="guest-box" id="guest-box" hidden>
+        <p id="guest-text"></p>
+        <button type="button" id="leave">Leave this game</button>
+      </div>
+      <fieldset id="players-box">
+        <legend>Players</legend>
+        <ul class="seats" id="seats"></ul>
+        <button type="button" class="text-button" id="add-player">Add a player</button>
+        <div class="room" id="room" hidden>
+          <label for="room-link" id="room-label">Send this link to your friend</label>
+          <div class="copy"><input id="room-link" readonly><button type="button" id="copy-room">Copy</button></div>
+          <p class="small" id="room-status" role="status"></p>
+        </div>
+      </fieldset>
+      <fieldset id="rules-box">
+        <legend>Rules</legend>
+        <div class="rule"><span id="win-label">In a row to win</span>
+          <div class="pick" role="group" aria-labelledby="win-label" id="win"><button type="button">3</button><button type="button">4</button><button type="button">5</button></div>
+        </div>
+        <label class="switch"><input type="checkbox" id="gravity"> Marks fall to the bottom</label>
+        <p class="small" id="fairness"></p>
+        <button type="button" class="text-button" id="copy-board">Copy a link to this board</button>
+      </fieldset>
+    </div>
+    <p class="sr" id="announce" aria-live="polite"></p>
+  </section>
+  <noscript><p class="wrap">The game needs JavaScript. The write-up below doesn't.</p></noscript>
+
+  <section id="minimax" class="wrap part">
+    <h2>How the computer picks a move</h2>
+    <div class="prose">
+      <p>It uses <b>minimax</b>. The computer tries every move, then every reply, then every reply to that, and scores how each game would end. On its own turns it takes the highest score. On yours it assumes you'll pick the lowest. Whatever score survives to the top is what the move is really worth.</p>
+      <p>Here is a whole game tree for a board with three squares left. It's X's turn. A win for X scores 1, a win for O scores −1 and a draw scores 0.</p>
+    </div>
+    <div class="tree panel" id="tree">
+      <div class="tree-bar">
+        <button type="button" class="main" id="tree-step">Next step</button>
+        <button type="button" id="tree-play">Play it through</button>
+        <button type="button" id="tree-reset">Start again</button>
+        <button type="button" id="tree-other">Another board</button>
+        <label class="switch"><input type="checkbox" id="tree-prune"> Skip what can't matter</label>
+      </div>
+      <p class="tree-text" id="tree-text" role="status"></p>
+      <div class="tree-scroll" tabindex="0" role="region" aria-label="Game tree"><svg id="tree-svg" role="img" aria-labelledby="tree-text"></svg></div>
+    </div>
+
+    <div class="split">
+      <div class="prose">
+        <h3>Skipping what can't matter</h3>
+        <p>Say one move already guarantees a draw. While checking another, the computer finds a reply that beats it. It can stop there: however good the other replies are, you'd never let it get to them. That shortcut is called <b>alpha-beta pruning</b>, and it never changes the answer.</p>
+        <p>The computer also remembers positions it has already scored, and tries the most promising squares first so that it can skip more.</p>
+      </div>
+      <figure>
+        <table class="counts">
+          <caption>Positions checked to solve 3 by 3 from an empty board</caption>
+          <tbody>
+            <tr><th scope="row">Plain minimax</th><td><div class="meter"><span style="--v:100%"></span><b>549,946</b></div></td></tr>
+            <tr><th scope="row">With alpha-beta pruning</th><td><div class="meter"><span style="--v:3.33%"></span><b>18,297</b></div></td></tr>
+            <tr><th scope="row">With memory and better guesses too</th><td><div class="meter"><span style="--v:.3%"></span><b>about 1,600</b></div></td></tr>
+          </tbody>
+        </table>
+      </figure>
+    </div>
+
+    <div class="prose">
+      <h3>When the board is too big to finish</h3>
+      <p>A 10 by 10 board has more possible games than any computer could check. So it looks as far ahead as it can, then estimates. Every line that only one player has marks on is worth something to them, and the more marks on it, the more it's worth. Easy looks 1 move ahead, medium looks 3, and hard keeps going deeper for up to a second.</p>
+    </div>
+  </section>
+
+  <section id="more-players" class="wrap part">
+    <h2>More than two players</h2>
+    <div class="split even">
+      <div class="prose">
+        <p>Minimax needs two sides: me and not me. With three players there are two obvious ways to stretch it.</p>
+        <p>One is to assume <b>everyone is against you</b>. That keeps two sides, so pruning still works and it sees further. The other is to assume <b>everyone plays for themselves</b>, which leaves almost nothing to prune, so it sees less.</p>
+        <p>The first one turned out to be far too gloomy. It decided it had lost whenever the others could gang up on it, and stopped trying. Against two medium players it won 4 games out of 200. The selfish version won 105.</p>
+      </div>
+      <figure>
+        <table class="counts">
+          <caption>Games won against two medium players on 10 by 10, out of 200. An equal share would be about 67.</caption>
+          <tbody id="three-player-results">
+            <tr><th scope="row">Everyone for themselves</th><td><div class="meter"><span style="--v:52.5%"></span><b>105</b></div></td></tr>
+            <tr><th scope="row">Everyone against me</th><td><div class="meter plain"><span style="--v:2%"></span><b>4</b></div></td></tr>
+          </tbody>
+        </table>
+      </figure>
+    </div>
+    <div class="prose">
+      <h3>Who has to do the blocking?</h3>
+      <p>With three players, somebody has to stop the person who is about to win, and whoever does it wastes a turn. An early version always blocked. It lost to players who left the job to others. Now it leaves a block to the next player if it can, unless that player is set to easy, because easy often doesn't notice.</p>
+    </div>
+  </section>
+
+  <section id="fair" class="wrap part">
+    <h2>Which boards are fair</h2>
+    <div class="prose">
+      <p>Four in a row on an open grid is a bad game for two careful players, because whoever goes first can always force a win. Cutting holes in the board can fix that. I had the computer work out what happens on each board when both players are perfect.</p>
+    </div>
+    <ul class="verdicts" id="verdicts"></ul>
+    <p class="note">Two players, default rules. The result for Drop, which is Connect Four, is <a href="https://en.wikipedia.org/wiki/Connect_Four#Mathematical_solution">a published one from 1988</a>. The other results come from <a href="https://github.com/Divss12/Divss12.github.io/blob/main/tictactoe/tests/prove.js">my solver</a>.</p>
+  </section>
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <h2>Say hello</h2>
+    <p><a class="address" href="mailto:divyanshrbhutra@gmail.com">divyanshrbhutra@gmail.com</a></p>
+    <ul class="links">
+      <li><a class="resume" href="../assets/doc/divyansh-bhutra-resume-general.pdf">View my resume</a></li>
+      <li><a href="../#projects">More projects</a></li>
+      <li><a href="https://github.com/Divss12/Divss12.github.io/tree/main/tictactoe"><i class="icon" style="--i:url(https://cdn.jsdelivr.net/npm/simple-icons@13/icons/github.svg)"></i>Code for this game</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script src="tictactoe.js?v=1"></script>
+<script src="ai.js?v=1"></script>
+<script src="boards.js?v=1"></script>
+<script src="marks.js?v=1"></script>
+<script src="online.js?v=1"></script>
+<script src="game.js?v=1"></script>
+<script src="tree.js?v=1"></script>
+<script src="../assets/js/cells.js?v=1"></script>
+</body>
 </html>

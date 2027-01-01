@@ -1,3 +1,3 @@
-Map selector / creator interface?
+Map selector / creator interface? Done: board tiles and "Draw your own"
 display 3d?
-connection interface?
+connection interface? Done: set a player to "Friend online"
