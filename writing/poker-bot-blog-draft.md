@@ -43,7 +43,7 @@ The final bot was a mix. The rules decided which hands to play, the network coul
 
 We also wrote a solver for the last betting round, based on published poker research. It made no measurable difference, so the final bot never uses it.
 
-**[RESULT: where we finished, and one thing you remember from the live replay.]**
+We finished 7th. We took an early lead and won our first few tables, but once we met the best bots we started losing.
 
 ## What I'd do differently
 
