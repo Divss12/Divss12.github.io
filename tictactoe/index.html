@@ -6,13 +6,11 @@
 <title>The tic-tac-toe I made up at school, Divyansh Bhutra</title>
 <meta name="description" content="Tic-tac-toe with bigger boards, odd shapes and up to five players. Play friends, here or online, or a computer player that uses minimax.">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&family=Chakra+Petch:wght@500;600;700&family=Kalam:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&display=swap">
 <link rel="stylesheet" href="../assets/css/index.css?v=1">
 <link rel="stylesheet" href="styles.css?v=1">
 </head>
 <body>
-<canvas id="backdrop" aria-hidden="true"></canvas>
-
 <header class="hero top">
   <div class="wrap">
     <nav aria-label="Sections">
@@ -93,7 +91,7 @@
       <p>It uses <b>minimax</b>. The computer tries every move, then every reply, then every reply to that, and scores how each game would end. On its own turns it takes the highest score. On yours it assumes you'll pick the lowest. Whatever score survives to the top is what the move is really worth.</p>
       <p>Here is a whole game tree for a board with three squares left. It's X's turn. A win for X scores 1, a win for O scores −1 and a draw scores 0.</p>
     </div>
-    <div class="tree panel" id="tree">
+    <div class="tree" id="tree">
       <div class="tree-bar">
         <button type="button" class="main" id="tree-step">Next step</button>
         <button type="button" id="tree-play">Play it through</button>
@@ -182,6 +180,5 @@
 <script src="online.js?v=1"></script>
 <script src="game.js?v=1"></script>
 <script src="tree.js?v=1"></script>
-<script src="../assets/js/cells.js?v=1"></script>
 </body>
 </html>

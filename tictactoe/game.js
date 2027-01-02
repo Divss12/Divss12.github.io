@@ -167,14 +167,17 @@
   // ---------- Drawing the board ----------
   let place = null;     // where the board sits on the paper: { x, y, size, width, height }
 
+  const SQUARE = 24;   // one printed square, the same as --square in styles.css
   function layout() {
     const width = sheet.clientWidth, narrow = width < 560;
     const shape = editing ? { width: EDIT_SIDE, height: EDIT_SIDE } : game.board;
-    const head = narrow ? 58 : 72, foot = narrow ? 64 : 62, side = narrow ? 12 : 54;
+    const head = narrow ? 58 : 72, foot = narrow ? 64 : 62, side = narrow ? 14 : 24;
     const tallest = narrow ? 520 : Math.min(600, Math.max(380, innerHeight - 250));
-    const size = Math.floor(Math.min((width - 2 * side) / shape.width, tallest / shape.height, narrow ? 84 : 92));
+    // On wider screens every line of the board sits on a line of the paper, or halfway between two
+    const most = Math.min((width - 2 * side) / shape.width, tallest / shape.height, narrow ? 84 : 96), snap = narrow ? 1 : SQUARE;
+    const size = narrow ? Math.floor(most) : Math.floor(most / (SQUARE / 2)) * (SQUARE / 2);
     const room = narrow ? size * shape.height : Math.max(tallest, size * shape.height);
-    place = { size, x: Math.round((width - size * shape.width) / 2), y: Math.round(head + (room - size * shape.height) / 2), width: shape.width, height: shape.height };
+    place = { size, x: Math.round((width - size * shape.width) / 2 / snap) * snap, y: head + Math.round((room - size * shape.height) / 2 / snap) * snap, width: shape.width, height: shape.height };
     sheet.style.height = `${head + room + foot}px`;
     return { width, height: head + room + foot, narrow };
   }
@@ -182,19 +185,19 @@
   const middle = square => { const { x, y } = game.board.squares[square]; return [place.x + (x + .5) * place.size, place.y + (y + .5) * place.size]; };
   const tiltOf = square => (square * 47 % 17) - 8;     // the same wobble every time the board is redrawn
 
+  // Slides the page's printed squares so that they line up with the sheet the board is drawn on
+  function linePaperUp() {
+    const box = sheet.getBoundingClientRect(), root = document.documentElement.style;
+    root.setProperty("--paper-x", `${(box.left + scrollX) % SQUARE}px`);
+    root.setProperty("--paper-y", `${(box.top + scrollY) % SQUARE}px`);
+  }
+
   function render({ fresh = -1 } = {}) {
     const { width, height, narrow } = layout(), { size, x: x0, y: y0 } = place;
     drawing.setAttribute("viewBox", `0 0 ${width} ${height}`);
     drawing.replaceChildren();
 
-    // Squared paper, lined up with the board
-    const step = size / Math.max(1, Math.round(size / 26));
-    drawing.append(svg("defs", {}, [
-      svg("pattern", { id: "paper", width: step, height: step, x: x0 % step, y: y0 % step, patternUnits: "userSpaceOnUse" }, [svg("path", { class: "ruling", d: `M0 .5H${step}M.5 0V${step}` })]),
-      svg("filter", { id: "hand", x: "-5%", y: "-5%", width: "110%", height: "110%" }, [svg("feTurbulence", { baseFrequency: ".012", numOctaves: 1, seed: 4, result: "n" }), svg("feDisplacementMap", { in: "SourceGraphic", in2: "n", scale: 5 })]),
-    ]), svg("rect", { width, height, fill: "url(#paper)" }));
-    if (!narrow) drawing.append(svg("path", { class: "margin", d: `M34 0V${height}` }));
-
+    drawing.append(svg("defs", {}, [svg("filter", { id: "hand", x: "-5%", y: "-5%", width: "110%", height: "110%" }, [svg("feTurbulence", { baseFrequency: ".012", numOctaves: 1, seed: 4, result: "n" }), svg("feDisplacementMap", { in: "SourceGraphic", in2: "n", scale: 5 })])]));
     if (editing) renderEditing(); else renderGame(fresh);
     renderHead();
     renderNote();
@@ -602,6 +605,8 @@
   addEventListener("hashchange", () => { if (/^#(board|join)=/.test(location.hash)) location.reload(); });
   let lastWidth = 0;
   new ResizeObserver(() => { if (sheet.clientWidth !== lastWidth) { lastWidth = sheet.clientWidth; render(); } }).observe(sheet);
+  new ResizeObserver(linePaperUp).observe(document.body);
+  document.fonts?.ready.then(linePaperUp);
   if (Online.validCode(hash.get("join"))) joinRoom(hash.get("join"));
   else { render(); next(); }
 })();
